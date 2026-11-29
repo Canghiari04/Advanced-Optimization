@@ -1,0 +1,34 @@
+To minimize the total cost, the paper proposes two different scheme: globally optimal scheduling scheme which minimizes the total cost assuming perfect knowledge
+about EVs arrivals and departures and locally optimal scheduling scheme which minimizes  the total cost over a sliding window. We chose to investigate the local 
+optimization  problem cause the global one is not feasible: it relies on perfect future information and on a single central controller, which is not viable. 
+Therefore, the decision variables related to the local problem are:
+\begin{enumerate}
+    \item $$x_{mi}$$ with $\forall m \in M$, $\forall i \in N$, where:
+    \begin{itemize}
+        \renewcommand{\labelitemi}{-}
+        \item $M \rightarrow$ set of EVs (Electric Vehicles).
+        \item $N \rightarrow$ set of time intervals.
+    \end{itemize} \vspace*{3.5pt}
+    $x_{mi}$ means charging power of EV $m$ in interval $i$, that it can be either positive or negative:
+    \begin{itemize}
+        \renewcommand{\labelitemi}{-}
+        \item $x_{mi} >  0 \rightarrow$ EV $m$ is charging.
+        \item $x_{mi} < 0 \rightarrow$ EV $m$ is discharging.
+    \end{itemize}
+    \item $$z_{j}$$ with $j \in W_{k}$, where:
+    \begin{itemize}
+        \renewcommand{\labelitemi}{-}
+        \item $W_{k} \rightarrow$ current sliding window.
+    \end{itemize} \vspace*{3.5pt}
+    $z_{j}$ means the total load, defined as follows:
+    $$z_{j} = L_{j}^{bF} + \sum_{m \in H(k)^{(i)}} x_{mj} f_{mj}^{(i)}$$ with $j \in W_{k}^{(i)}$, where:
+    \begin{itemize}
+        \renewcommand{\labelitemi}{-}
+        \item $L_{j}^{bF} \rightarrow$ forecasted base load in interval $j$ which represents the load of all electricity 
+        consumption in interval $j$ without considering EV charging and discharging activities.
+        \item $H(k)^{(i)} \rightarrow$ set of ongoing EVs at the beginning of interval $i$ in group $k$.
+        \item $x_{mj} \rightarrow$ charging and discharging activities of vehicle $m$ in interval $j$.
+        \item $f_{mj} \rightarrow$ even function used to determine if EV $m$ is charging or not in interval $j$
+        which falls in the sliding window $W_{k}^{(i)}$.
+    \end{itemize}
+\end{enumerate}
