@@ -216,7 +216,8 @@ num_V2G_EV=num_EV-num_CHG_EV;
 % % save and load EV_info
 % save EV_info.txt EV_info -ascii;
 
-load EV_info.txt;
+% EV_info.txt lives in ../data in this repo
+EV_info=load(fullfile(fileparts(mfilename('fullpath')),'..','data','EV_info.txt'));
 EV_info=EV_info(1:num_EV,:);
 
 % the relationship between EV and charging interval
@@ -239,7 +240,7 @@ yy_1(:,2)=P_L_b_mic;
 plot(xx_1,yy_1);
 ylabel('Load [KW]');
 xlabel('Hour No.');
-legend('Real base load','Predicted base load',1);
+legend('Real base load','Predicted base load','Location','best'); % R2026a: numeric legend position no longer supported
 
 
 % %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
@@ -449,6 +450,7 @@ group_size=100; % number of EVs in a group
 group_num=ceil(num_EV/group_size);
 % shuffle the EVs
 temp_ID=EV_Matrix(:,1);
+rng(1); % fixed seed so the random group split (and the local-scheme cost) is reproducible
 temp_No=shuffle(temp_ID);
 % % save the EV_ID
 % % save temp_No.txt temp_No -ascii;
@@ -770,7 +772,7 @@ yy(:,4)=N_Charged_Load(:,3); % Equal allocation scheme
 plot(xx,yy);
 ylabel('Load [KW]');
 xlabel('Hour No.');
-legend('Base load without EV charging','Total load with globally optimal EV charging','Total load with locally optimal EV charging','Total load with naive EV charging',1);
+legend('Base load without EV charging','Total load with globally optimal EV charging','Total load with locally optimal EV charging','Total load with naive EV charging','Location','best'); % R2026a: numeric legend position no longer supported
 
 % conversion of charging rate matrix
 G_x_Matrix_1D=reshape(v_x_Matrix', [], 1);  % globall optimal
@@ -801,7 +803,7 @@ zz(:,3)=N_Charged_Load(:,2); % Equal allocation scheme
 plot(xx,zz);
 ylabel('Charged load [KW]');
 xlabel('Hour No.');
-legend('Globally optimal scheme','Locally optimal scheme','Equal allocation scheme',1);
+legend('Globally optimal scheme','Locally optimal scheme','Equal allocation scheme','Location','best'); % R2026a: numeric legend position no longer supported
 
 
 % the total charged energy
@@ -838,7 +840,7 @@ xxx=0:num_slot;
 plot(xxx,v_Energy_variation(1:40,:));
 ylabel('Energy [KWH]');
 xlabel('Hour No.');
-legend('EV1','EV2','EV3','EV4','EV5','EV6','EV7','EV8','EV9','EV10',1);
+legend('EV1','EV2','EV3','EV4','EV5','EV6','EV7','EV8','EV9','EV10','Location','best'); % R2026a: numeric legend position no longer supported
 title('The energy evolution in globally optimal scheme');
 
 % plot the evolution of energy level for each EV (locally optimal scheme)
@@ -847,7 +849,7 @@ xxx=0:num_slot;
 plot(xxx,Energy_variation);
 ylabel('Energy [KWH]');
 xlabel('Hour No.');
-legend('EV1','EV2','EV3','EV4','EV5','EV6','EV7','EV8','EV9','EV10',1);
+legend('EV1','EV2','EV3','EV4','EV5','EV6','EV7','EV8','EV9','EV10','Location','best'); % R2026a: numeric legend position no longer supported
 title('The energy evolution in locally optimal scheme');
 
 % plot the evolution of energy level for each EV (Equal allocation scheme)
@@ -855,7 +857,7 @@ figure;
 plot(xxx,N_Energy_variation);
 ylabel('Energy [KWH]');
 xlabel('Hour No.');
-legend('EV1','EV2','EV3','EV4','EV5','EV6','EV7','EV8','EV9','EV10',1);
+legend('EV1','EV2','EV3','EV4','EV5','EV6','EV7','EV8','EV9','EV10','Location','best'); % R2026a: numeric legend position no longer supported
 title('The energy evolution in Equal allocation scheme');
 
 % % plot the charging rates for each EV
@@ -867,7 +869,7 @@ energy_mmm(3,:)=N_Energy_variation(EV_ID,:);
 plot(xxx,energy_mmm);
 ylabel('Energy [KWH]');
 xlabel('Time (Hours)');
-legend('Globally optimal scheme','Locally optimal scheme','Equal allocation scheme',1);
+legend('Globally optimal scheme','Locally optimal scheme','Equal allocation scheme','Location','best'); % R2026a: numeric legend position no longer supported
 title('The energy evolution for an EV');
 
 figure;
@@ -877,7 +879,7 @@ nnn(:,3)=N_x_Matrix(EV_ID,:)';%Equal allocation scheme
 h=bar(xx,nnn);
 ylabel('Rate [KW]');
 xlabel('Time (Hours)');
-legend('Globally optimal scheme','Locally optimal scheme','Equal allocation scheme',1);
+legend('Globally optimal scheme','Locally optimal scheme','Equal allocation scheme','Location','best'); % R2026a: numeric legend position no longer supported
 title('The charging/discharging rate in globally optimal scheme');
 
 % save glabol_x_Matrix.txt v_x_Matrix -ascii;
