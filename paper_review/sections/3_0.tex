@@ -1,0 +1,14 @@
+As discussed in the previous section, the local optimization problem is subject to the 
+following constraints:
+\begin{enumerate}[label=\alph*., start=2]
+    \item The total load in each interval of the window equals the forecasted base load plus the charging load of the outgoing EVs. It links $z_{j}$ to the charging power $x_{mj}$. 
+    $$z_{j} = L_{j}^{bF} + \sum_{m \in H(k)^{(i)}} x_{mj} f_{mj}^{(i)}\text{, } j \in W_{k}^{(i)}$$
+    \item At the end of every interval of the current window, the energy of each EV must stay between 0 and its battery capacity. The energy is the initial energy at the beginning of the interval $i$ plus the energy charged or discharged in the previous intervals of the window. 
+    $$0 \leq E_{m}^{(i)\text{ini}} + \sum_{s \in Q_{k}^{(j)}} Tx_{ms}f_{ms}^{(i)} \leq E_{m}^{\text{cap}}\text{, } m \in H_{k}^{(i)}\text{, } j \in W_{k}^{(i)}$$
+    \item At the end of its charging period, each EV must reach at least the specified energy level, $\gamma_{m}$ times its battery capacity. This guarantees the user's charging need is satisfied. 
+    $$E_{m}^{(i)\text{ini}} + \sum_{j \in W_{k}^{(i)}} Tx_{mj}f_{mj}^{(i)} \geq \gamma_{m} E_{m}^{cap}\text{, } \forall m \in H_{k}^{(i)}$$
+    \item The charging power must lie between 0 and $P^{\text{max}}$. 
+    $$0 \leq x_{mj} \leq P^{\text{max}}\text{, } \forall m \in H_{k}^{(i)\text{CHG}}\text{, } j \in W_{k}^{(i)}$$
+    \item The power must lie between $-P^{max}$ and $P^{max}$. Negative values mean the EV discharges to the grid, positive values mean it charges. 
+    $$-P^{\text{max}} \leq x_{mj} \leq P^{\text{max}}\text{, } \forall m \in H_{k}^{(i)\text{V2G}}\text{, } j \in W_{k}^{(i)}$$
+\end{enumerate}
