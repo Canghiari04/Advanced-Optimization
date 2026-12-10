@@ -332,3 +332,5 @@ TSWLatexianTemp*
 
 # Utilities for the project
 /utilities/
+# MATLAB preview images of the reproduction
+reproduce/*.png

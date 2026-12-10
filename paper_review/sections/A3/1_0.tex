@@ -1,0 +1,3 @@
+We varied the \textbf{maximum charging power} $P^{\max}$, i.e.\ the charger size, keeping all other parameters at their default values. We used 3.7, 7.4, 11 and 22~kW, which are common single- and three-phase chargers, the paper's value of 5~kW, and 3~kW, which is close to the smallest value for which every EV can still be charged in time (2.86~kW).
+
+For each value we changed \texttt{P\_max} in the course code (\texttt{G\_Main\_cvx.m}), ran the three schemes again and recorded the total cost and the peak of the total load printed by the script. $P^{\max}$ enters the model only through the bounds $-P^{\max} \le x_{i,j} \le P^{\max}$ on the charging rates of the globally and locally optimal schemes; the equal allocation scheme ignores it.
