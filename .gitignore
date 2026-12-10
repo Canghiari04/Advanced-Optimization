@@ -332,3 +332,7 @@ TSWLatexianTemp*
 
 # Utilities for the project
 /utilities/
+
+# Generated sensitivity-study results
+*.mat
+/open_code_changes/
