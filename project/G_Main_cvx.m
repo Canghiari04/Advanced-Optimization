@@ -216,8 +216,8 @@ num_V2G_EV=num_EV-num_CHG_EV;
 % % save and load EV_info
 % save EV_info.txt EV_info -ascii;
 
-% EV_info.txt lives in ../data in this repo
-EV_info=load(fullfile(fileparts(mfilename('fullpath')),'..','data','EV_info.txt'));
+% EV_info.txt lives in data/, so run from the repo root
+EV_info=load(fullfile(pwd,'data','EV_info.txt'));
 EV_info=EV_info(1:num_EV,:);
 
 % the relationship between EV and charging interval
@@ -352,7 +352,7 @@ end
 % quadratic program
 disp('Computing the solution of the quadratic program...');
 cvx_begin
-    variable v_x(num_OptVar);
+    variable v_x(num_OptVar)
     minimize(  k_0*sum(pow_p(v_x(1:num_slot),1)) + (k_1/2)*sum(pow_p(v_x(1:num_slot),2)) + beta*sum(square(F1)*square(v_x(num_slot+1:num_OptVar))) ...
         -k_0*sum(pow_p(L_b_mic(1:num_slot),1)) - (k_1/2)*sum(pow_p(L_b_mic(1:num_slot),2)) )
     %     minimize( quad_form(v_x,H_1) )

@@ -1,0 +1,9 @@
+\paragraph{Technical difficulties.} CVX 2.2 needs a Java runtime, which MATLAB R2026a no longer ships; we configured OpenJDK 17 and wrapped two Java calls in \texttt{cvx\_version.m} in \texttt{try/catch}. In the course code we only fixed the path of \texttt{EV\_info.txt}, replaced the obsolete \texttt{legend(\dots, 1)} syntax, and fixed the random seed of the grouping (\texttt{rng(1)}) to make the results reproducible. None of these changes affects the optimization problems.
+
+\paragraph{Discrepancies between the paper and the code.}
+\begin{enumerate}
+    \item \textbf{Locally optimal cost.} The grouping is random and the paper does not report the one it used, so our 240.60~C\$ differs slightly from 240.52~C\$. The other two schemes do not depend on the grouping.
+    \item \textbf{Battery lifetime cost.} Eq.~(10) of the paper has a term $\beta x_{mi}^{2}$ and a fluctuation term $\eta (x_{mi} - x_{m(i-1)})^{2}$, but the code only implements the first one, with $\beta = 0$ instead of $5 \times 10^{-4}$. The results of Fig.~9 (244.58~C\$ and 246.14~C\$) cannot be reproduced without changing the code.
+    \item \textbf{Equal allocation scheme.} The code chooses the discharging interval from the price of the same day instead of the previous day, and its correction for overfilled batteries writes to interval \texttt{j} where \texttt{k} seems intended. The delivered energy and the cost are nevertheless as in the paper.
+    \item \textbf{Example vehicle.} The caption of Fig.~6 refers to EV 5, the text to EV 19; the data show that the figure is EV 19.
+\end{enumerate}

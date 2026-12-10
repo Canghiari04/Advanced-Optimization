@@ -1,0 +1,26 @@
+All 49 problems (1 global and $2 \times 24$ local) were solved with status \emph{Solved}, and every EV reaches exactly $\gamma E^{\text{cap}} = 14.4$~kWh in all three schemes. \Cref{tab:reproduced_cost} compares the total costs with Section V-B of the paper: the globally optimal and equal allocation schemes match exactly, and the locally optimal scheme differs by 0.03\%, which is explained by the random grouping (\cref{sec:discrepancies}).
+
+\begin{table}[htbp]
+    \centering
+    \begin{tabular}{lcccc}
+        \toprule
+        & \multicolumn{2}{c}{\textbf{Total cost [C\$]}} & \multicolumn{2}{c}{\textbf{Saving}} \\
+        \textbf{Scheme} & Paper & Reproduced & Paper & Reproduced \\
+        \midrule
+        Globally optimal & 237.26 & 237.26 & 9.40\% & 9.40\% \\
+        Locally optimal & 240.52 & 240.60 & 8.16\% & 8.13\% \\
+        Equal allocation & 261.88 & 261.88 & -- & -- \\
+        \bottomrule
+    \end{tabular}
+    \caption{Total cost of the three scheduling schemes with the default parameters (locally optimal scheme with 2 groups of 100 EVs). The saving is relative to the equal allocation scheme.}
+    \label{tab:reproduced_cost}
+\end{table}
+
+\Cref{fig:load_profiles} reproduces Fig.~5 of the paper. The optimal schemes charge when the demand is low and discharge to the grid when it is high, so that the globally optimal total load is completely flat in intervals 1--7 and 12--23 (valley filling): with a cost quadratic in $z_{i}$, the cheapest way to add a fixed amount of energy is to make the total load as even as possible. The locally optimal scheme follows the same pattern less precisely, since each group only knows the forecast and ignores the other group.
+
+\begin{figure}[htbp]
+    \centering
+    \includegraphics[width=0.85\textwidth]{figures/load_profiles.pdf}
+    \caption{(a) Charging load of the EVs and (b) total load in each interval (paper Fig.~5). Negative charging load means that the EVs feed power back to the grid.}
+    \label{fig:load_profiles}
+\end{figure}

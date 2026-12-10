@@ -1,0 +1,22 @@
+The course code implements the three schemes compared in the paper: \texttt{G\_Main\_cvx.m} (data, globally optimal and equal allocation schemes, evaluation), \texttt{func\_group\_cvx.m} (the local problem of one controller) and \texttt{shuffle.m} (random grouping of the EVs). We ran it with MATLAB R2026a, CVX 2.2 and SDPT3 4.0, using the default parameters of the paper.
+
+The global problem is a single quadratic program in the stacked variable $\bm{v} = [z_{1},\dots,z_{24}, x_{1,1},\dots,x_{200,24}]^{T} \in \mathbb{R}^{4824}$, where the matrix \texttt{F} holds the indicator $f_{mi}$ (EV $m$ parked in interval $i$). \Cref{tab:code_mapping} relates each part of the problem to the code. The objective is the price $k_{0} + k_{1}z$ integrated from $L_{i}^{b}$ to $z_{i}$, i.e.\ the \emph{additional} cost caused by the EVs. The local scheme splits the EVs into two random groups of 100 and, for each group and each interval, solves the same problem over the sliding window with the forecasted base load, applying only the first interval of the solution (Table~I of the paper). All three schedules are finally evaluated with the real base load.
+
+\begin{table}[htbp]
+    \centering
+    \footnotesize
+    \begin{tabularx}{\textwidth}{>{\raggedright\arraybackslash}p{4.2cm} X >{\raggedright\arraybackslash}p{3.6cm}}
+        \toprule
+        \textbf{Paper} & \textbf{Formulation} & \textbf{Code} \\
+        \midrule
+        Objective & $\sum_{i}\big(k_{0}z_{i} + \tfrac{k_{1}}{2}z_{i}^{2}\big) - \big(k_{0}L_{i}^{b} + \tfrac{k_{1}}{2}(L_{i}^{b})^{2}\big) + \beta\sum_{m}\sum_{i} x_{mi}^{2}$ & \texttt{minimize(...)}, with $\beta = 0$ \\
+        Total load & $z_{i} = L_{i}^{b} + \sum_{m} x_{mi} f_{mi}$ & \texttt{Eq\_L * v\_x == Eq\_R} \\
+        Energy never negative & $E_{m}^{\text{ini}} + \sum_{s \le i} T x_{ms} f_{ms} \ge 0$ & \texttt{In\_1 * v\_x <= In\_b1} \\
+        Energy never above capacity & $E_{m}^{\text{ini}} + \sum_{s \le i} T x_{ms} f_{ms} \le E^{\text{cap}}$ & \texttt{In\_2 * v\_x <= In\_b2} \\
+        Final energy requirement & $E_{m}^{\text{ini}} + \sum_{i} T x_{mi} f_{mi} \ge \gamma E^{\text{cap}}$ & \texttt{In\_3 * v\_x <= In\_b3} \\
+        Power limits (V2G / charging only) & $-P^{\max} \le x_{mi} \le P^{\max}$ \; / \; $0 \le x_{mi} \le P^{\max}$ & \texttt{x\_lb}, \texttt{x\_ub} \\
+        \bottomrule
+    \end{tabularx}
+    \caption{Mapping between the global scheduling problem in the paper and \texttt{G\_Main\_cvx.m}.}
+    \label{tab:code_mapping}
+\end{table}

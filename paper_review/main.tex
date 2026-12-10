@@ -56,30 +56,18 @@
 \pagestyle{empty}
 \newgeometry{left=2cm, right=2cm}
 \begin{titlepage}
-\begin{center}
-    {{\Large{\textsc{SDU - University of Southern Denmark}}}}
-    \rule[0.1cm]{\textwidth}{0.1mm}
-    \rule[0.5cm]{\textwidth}{0.6mm}
-\end{center}
-
-\vspace{45mm}
-
-\begin{center}
-    \large \textbf{Paper Review: \\ Optimal Scheduling for Charging and Discharging \\ of Electric Vehicles}
-\end{center}
-
-\vspace{60mm}
-\par
-\noindent
-
-\vspace{30mm}
-
-\begin{minipage}[t]{0.8\textwidth}
-    {{\textbf{Students:}\\
-        Matteo Canghiari \\ Matic Šulc
-    }}
-\end{minipage}
-
+    \centering
+    \vspace*{2cm}
+    \includegraphics[width=0.25\textwidth]{figures/sdu_logo.png}\\[1.5cm]
+    {\Large University of Southern Denmark\par}
+    {\large Faculty of Engineering\par}
+    \vspace{2cm}
+    {\large Advanced Optimization (T610036101)\par}
+    \vspace{0.5cm}
+    {\huge\bfseries Paper Review: Optimal Scheduling for Charging and Discharging of Electric Vehicles\par}
+    \vspace{2cm}
+    {\large Matteo Canghiari \\ Matic Šulc\par}
+    \vfill
 \end{titlepage}
 
 \restoregeometry
@@ -95,18 +83,46 @@
 \chapter{Critical summary}
 
 \section{Objective}
-\input{sections/1_0.tex}
+\input{sections/A1/1_0.tex}
 
 \section{Decision variables}
-\input{sections/2_0.tex}
+\input{sections/A1/2_0.tex}
 
 \section{Principal constraints}
-\input{sections/3_0.tex}
+\input{sections/A1/3_0.tex}
 
 \section{Assumptions}
-\input{sections/4_0.tex}
+\input{sections/A1/4_0.tex}
 
 \section{Optimization method}
-\input{sections/5_0.tex}
+\input{sections/A1/5_0.tex}
+
+\chapter{Reproduction of the results}
+
+\section{Implementation}
+\input{sections/A2/1_0.tex}
+
+\section{Results}
+\input{sections/A2/2_0.tex}
+
+\section{Technical difficulties and discrepancies}
+\label{sec:discrepancies}
+\input{sections/A2/3_0.tex}
+
+\chapter{Sensitivity analysis}
+
+\section{Setup}
+\input{sections/A3/1_0.tex}
+
+\section{Maximum charging power}
+\input{sections/A3/2_0.tex}
+
+\chapter{Model extension}
+
+\section{Extension}
+\input{sections/A4/1_0.tex}
+
+\section{Revised formulation}
+\input{sections/A4/2_0.tex}
 
 \end{document}

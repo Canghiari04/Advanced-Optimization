@@ -1,0 +1,42 @@
+\Cref{fig:sens_pmax} and \cref{tab:sensitivity} show the results.
+
+\textbf{Globally optimal scheme.} A larger $P^{\max}$ always lowers the cost, but the gain gets smaller: going from 3 to 7.4~kW saves about 8~C\$, while going from 7.4 to 22~kW saves only about 1.5~C\$. With fast chargers the limit is hardly active: even at 22~kW no EV charges faster than 15.5~kW. The peak load also drops slightly, from 1490 to 1457~kW.
+
+\textbf{Locally optimal scheme.} The cost is lowest at 7.4~kW and rises again for larger chargers. At 22~kW the peak reaches 1688~kW, higher than the peak of the base load (1505~kW). The reason is shown in \cref{fig:sens_profiles}: both groups use the same forecast and ignore each other, so they see the same interval (midnight) as cheap and charge there at the same time. With fast chargers this happens within one hour and creates a new peak. Fast chargers are therefore only useful when the charging is coordinated.
+
+\textbf{Equal allocation scheme.} $P^{\max}$ has no effect, because the charging rates only depend on the parking time. These rates reach 4.76~kW, so for $P^{\max} = 3$ and $3.7$~kW the scheme breaks the power limit.
+
+\begin{figure}[htbp]
+    \centering
+    \includegraphics[width=0.85\textwidth]{figures/sens_pmax.pdf}
+    \caption{Effect of the maximum charging power $P^{\max}$ on (a) the total cost and (b) the peak of the total load. Hollow markers: the equal allocation schedule exceeds $P^{\max}$.}
+    \label{fig:sens_pmax}
+\end{figure}
+
+\begin{figure}[htbp]
+    \centering
+    \includegraphics[width=0.85\textwidth]{figures/sens_profiles.pdf}
+    \caption{Total load of the locally optimal scheme for different $P^{\max}$.}
+    \label{fig:sens_profiles}
+\end{figure}
+
+\begin{table}[htbp]
+    \centering
+    \footnotesize
+    \begin{tabular}{lcccccc}
+        \toprule
+        & \multicolumn{3}{c}{\textbf{Total cost [C\$]}} & \multicolumn{3}{c}{\textbf{Peak load [kW]}} \\
+        \textbf{Scenario} & Global & Local & Equal & Global & Local & Equal \\
+        \midrule
+        Default ($P^{\max} = 5$~kW) & 237.26 & 240.60 & 261.88 & 1470 & 1541 & 1595 \\
+        \midrule
+        $P^{\max} = 3$~kW & 243.13 & 244.80 & 261.88$^{*}$ & 1490 & 1539 & 1595$^{*}$ \\
+        $P^{\max} = 3.7$~kW & 240.27 & 242.56 & 261.88$^{*}$ & 1480 & 1539 & 1595$^{*}$ \\
+        $P^{\max} = 7.4$~kW & 234.88 & 239.30 & 261.88 & 1459 & 1565 & 1595 \\
+        $P^{\max} = 11$~kW & 233.90 & 241.14 & 261.88 & 1458 & 1646 & 1595 \\
+        $P^{\max} = 22$~kW & 233.41 & 242.05 & 261.88 & 1457 & 1688 & 1595 \\
+        \bottomrule
+    \end{tabular}
+    \caption{Effect of the maximum charging power $P^{\max}$. The peak of the base load is 1505~kW. $^{*}$The equal allocation schedule exceeds $P^{\max}$.}
+    \label{tab:sensitivity}
+\end{table}
