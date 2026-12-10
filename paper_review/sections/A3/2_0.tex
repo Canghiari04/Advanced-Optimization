@@ -1,8 +1,10 @@
-For the globally optimal scheme, a larger $P^{\max}$ always helps, with diminishing returns (\cref{fig:sens_pmax}): the cost drops from 243.13~C\$ at 3~kW to 234.88~C\$ at 7.4~kW, but only to 233.41~C\$ at 22~kW, where the limit is hardly active (the largest power used is 15.5~kW). The peak load decreases accordingly, from 1490 to 1457~kW.
+\Cref{fig:sens_pmax} and \cref{tab:sensitivity} show the results.
 
-The locally optimal scheme behaves differently. Its cost is lowest at 7.4~kW (239.30~C\$) and \emph{increases} for larger chargers, while its peak grows from 1541~kW to 1688~kW, far above the peak of the base load (1505~kW). The gap to the global optimum grows from 0.7\% at 3~kW to 3.7\% at 22~kW. \Cref{fig:sens_profiles} shows the reason: each group optimizes against the same forecast and ignores the other group, so both move their EVs into the same intervals that look cheap. The forecast overestimates the evening load, which pushes the charging towards the last interval; with powerful chargers this energy can be concentrated in a single hour, creating a new peak at midnight. A small $P^{\max}$ limits this herding. Coordination between the groups (or a better forecast) becomes more important as chargers become more powerful.
+\textbf{Globally optimal scheme.} A larger $P^{\max}$ always lowers the cost, but the gain gets smaller: going from 3 to 7.4~kW saves about 8~C\$, while going from 7.4 to 22~kW saves only about 1.5~C\$. With fast chargers the limit is hardly active: even at 22~kW no EV charges faster than 15.5~kW. The peak load also drops slightly, from 1490 to 1457~kW.
 
-The equal allocation scheme does not depend on $P^{\max}$, because its rates are fixed by the parking time. Its rates reach 4.76~kW, so for $P^{\max} = 3$ and $3.7$~kW it actually violates the power limit and is not a feasible baseline.
+\textbf{Locally optimal scheme.} The cost is lowest at 7.4~kW and rises again for larger chargers. At 22~kW the peak reaches 1688~kW, higher than the peak of the base load (1505~kW). The reason is shown in \cref{fig:sens_profiles}: both groups use the same forecast and ignore each other, so they see the same interval (midnight) as cheap and charge there at the same time. With fast chargers this happens within one hour and creates a new peak. Fast chargers are therefore only useful when the charging is coordinated.
+
+\textbf{Equal allocation scheme.} $P^{\max}$ has no effect, because the charging rates only depend on the parking time. These rates reach 4.76~kW, so for $P^{\max} = 3$ and $3.7$~kW the scheme breaks the power limit.
 
 \begin{figure}[htbp]
     \centering
