@@ -1,3 +1,7 @@
+We varied the \textbf{maximum charging power} $P^{\max}$, i.e.\ the charger size, and kept all other parameters at their default values. We used 3.7, 7.4, 11 and 22~kW, which are common home and public chargers, the paper's value of 5~kW, and 3~kW, which is close to the smallest value for which every EV can still be fully charged (2.86~kW).
+
+For each value we changed \texttt{P\_max} in \texttt{G\_Main\_cvx.m}, ran the code and wrote down the total cost and the peak load. In the model, $P^{\max}$ only appears in the bounds $-P^{\max} \le x_{i,j} \le P^{\max}$ on the charging rates.
+
 \Cref{fig:sens_pmax} and \cref{tab:sensitivity} show the results.
 
 \textbf{Globally optimal scheme.} A larger $P^{\max}$ always lowers the cost, but the gain gets smaller: going from 3 to 7.4~kW saves about 8~C\$, while going from 7.4 to 22~kW saves only about 1.5~C\$. With fast chargers the limit is hardly active: even at 22~kW no EV charges faster than 15.5~kW. The peak load also drops slightly, from 1490 to 1457~kW.

@@ -1,3 +1,8 @@
-We varied the \textbf{maximum charging power} $P^{\max}$, i.e.\ the charger size, and kept all other parameters at their default values. We used 3.7, 7.4, 11 and 22~kW, which are common home and public chargers, the paper's value of 5~kW, and 3~kW, which is close to the smallest value for which every EV can still be fully charged (2.86~kW).
-
-For each value we changed \texttt{P\_max} in \texttt{G\_Main\_cvx.m}, ran the code and wrote down the total cost and the peak load. In the model, $P^{\max}$ only appears in the bounds $-P^{\max} \le x_{i,j} \le P^{\max}$ on the charging rates.
+Sensitivity analysis in general deals with the question of how changes in input data
+of a model affect its output data. We chose to investigate the optimization problem behavior
+changing the values of two specific variables:
+\begin{itemize}
+    \renewcommand{\labelitemi}{-}
+    \item Maximum Charging Power ($P^{max}$), because charger size is a real design choice: common chargers range from $3.7$ to $22\text{kW}$, while the paper only uses $5\text{kW}$.
+    \item Electricity Prices ($z_{j}$), because the whole optimization problem relies on it. The paper introduced electricity prices as fixed values, while in a real-world scenario prices are subject to fluctuations.
+\end{itemize}
