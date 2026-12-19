@@ -17,7 +17,7 @@
 \bibliographystyle{ieeetr}
 \setcitestyle{super,open={[},close={]}}
 
-\usepackage{hyperref}
+\usepackage[hidelinks]{hyperref}
 
 \usepackage{amsmath}
 \usepackage{bm}
@@ -64,7 +64,9 @@
     \vspace{2cm}
     {\large Advanced Optimization (T610036101)\par}
     \vspace{0.5cm}
-    {\huge\bfseries Paper Review: Optimal Scheduling for Charging and Discharging of Electric Vehicles\par}
+    {\huge\bfseries Optimal Scheduling for Charging and Discharging of Electric Vehicles\par}
+    \vspace{0.4cm}
+    {\Large Reproduction, sensitivity analysis and model extension\par}
     \vspace{2cm}
     {\large Matteo Canghiari \\ Matic Šulc\par}
     \vfill
@@ -81,6 +83,7 @@
 \pagestyle{plain}
 
 \chapter{Critical summary}
+\label{chap:summary}
 
 \section{Objective}
 \input{sections/A1/1_0.tex}
@@ -98,6 +101,7 @@
 \input{sections/A1/5_0.tex}
 
 \chapter{Reproduction of the results}
+\label{chap:reproduction}
 
 \section{Implementation}
 \input{sections/A2/1_0.tex}
@@ -110,6 +114,7 @@
 \input{sections/A2/3_0.tex}
 
 \chapter{Sensitivity analysis}
+\label{chap:sensitivity}
 
 \section{Introduction to sensitivity analysis}
 \input{sections/A3/1_0.tex}
@@ -121,11 +126,41 @@
 \input{sections/A3/3_0.tex}
 
 \chapter{Model extension}
+\label{chap:extension}
 
-\section{Extension}
+\section{Overview}
 \input{sections/A4/1_0.tex}
 
-\section{Revised formulation}
+\section{Time-varying electricity price}
 \input{sections/A4/2_0.tex}
+
+\section{Minimum battery level}
+\input{sections/A4/3_0.tex}
+
+\section{Combined formulation and implementation}
+\input{sections/A4/4_0.tex}
+
+\chapter{Solving and evaluating the extension}
+\label{chap:evaluation}
+
+\section{Scenario design}
+\input{sections/A5/1_0.tex}
+
+\section{Results: time-varying electricity price}
+\input{sections/A5/2_0.tex}
+
+\section{Results: minimum battery level}
+\input{sections/A5/3_0.tex}
+
+\section{Soft versus strict floor and combined effects}
+\input{sections/A5/4_0.tex}
+
+\section{Discussion, limitations and further work}
+\input{sections/A5/5_0.tex}
+
+\appendix
+\chapter{Code changes and reproducibility}
+\label{app:code}
+\input{sections/appendix/code_changes.tex}
 
 \end{document}

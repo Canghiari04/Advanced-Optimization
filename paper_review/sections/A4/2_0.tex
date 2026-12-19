@@ -1,0 +1,48 @@
+\subsection*{Price model}
+In the original model the marginal price at interval $t$ is $p_t(z_t)=k_0+k_1 z_t$. We extend it to
+\begin{equation}
+    p_t(z_t) = k_0 + k_1 z_t + \delta_t,
+    \label{eq:dynamic_price}
+\end{equation}
+where $\delta_t$ is a known price adder in C\$/kWh for hour $t$. The vector $\delta=(\delta_1,\dots,\delta_{24})$ is the daily tariff shape. With $\delta_t\equiv 0$ the original model is recovered exactly.
+
+The objective is the additional cost of the EVs relative to the base load, now evaluated with the extended price:
+\begin{equation}
+    J_\delta(x,z)
+    = \sum_{t=1}^{24}\left[
+        (k_0+\delta_t)(z_t-L_t^{bF})
+        + \frac{k_1}{2}\left(z_t^2-(L_t^{bF})^2\right)
+      \right]
+      + \beta\sum_{m=1}^{M}\sum_{t=1}^{24} x_{mt}^2 f_{mt}.
+    \label{eq:dynamic_objective}
+\end{equation}
+Equivalently,
+\begin{equation}
+    J_\delta(x,z) = J_0(x,z) + \sum_{t=1}^{24}\delta_t\left(z_t-L_t^{bF}\right).
+\end{equation}
+The last expression makes the economics clear: the tariff adder pays a bonus for consuming when $\delta_t<0$ and charges a penalty when $\delta_t>0$. Since the total EV energy is fixed by the final-energy constraint, a zero-mean profile mainly \emph{shifts} energy between hours; it does not change the total amount that has to be delivered.
+
+The schedule is obtained from
+\begin{equation}
+    \min_{x,z}\; J_\delta(x,z)
+    \quad\text{subject to the original constraints \textup{(a)--(e)} of \Cref{chap:summary}.}
+    \label{eq:dynamic_problem}
+\end{equation}
+Because $\delta_t$ is fixed, \eqref{eq:dynamic_objective} is still convex and quadratic in $(x,z)$. The only change in the code is that the linear term $k_0 z_t$ becomes $(k_0+\delta_t)z_t$; the quadratic term and all constraints are unchanged.
+
+\subsection*{Tariff scenarios}
+We use three price cases, all with the same average price:
+\begin{enumerate}
+    \item \textbf{Original price}: $\delta_t=0$ for all $t$, i.e.\ \eqref{eq:dynamic_price} reduces to the paper.
+    \item \textbf{Time-of-use (TOU)}: $\delta_t=-0.05$~C\$/kWh from 23:00 to 06:00 and $\delta_t=+0.08$~C\$/kWh from 17:00 to 21:00, zero otherwise. The night discount and the evening peak cancel exactly over the day.
+    \item \textbf{Real-time-price-like (RTP)}: an illustrative hourly profile with a night valley, a morning peak and a pronounced evening peak, shifted to zero mean. The profile is shown in \Cref{fig:price_profiles}.
+\end{enumerate}
+
+\begin{figure}[htbp]
+    \centering
+    \includegraphics[width=0.85\textwidth]{figures/ext_price_profiles.pdf}
+    \caption{(a) Price adder $\delta_t$ for the TOU and RTP tariffs. (b) Resulting marginal price at the base load, $k_0+k_1L_t^{bF}+\delta_t$. The original price is load-dependent but has no independent daily shape.}
+    \label{fig:price_profiles}
+\end{figure}
+
+The original objective $J_0$ is used to compare schedules on the original price, while $J_\pi$ denotes the objective under the tariff that is actually minimised (i.e.\ $J_\delta$ for the tariff under consideration). For the original case $J_\pi=J_0$.

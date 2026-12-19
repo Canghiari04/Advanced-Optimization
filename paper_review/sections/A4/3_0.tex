@@ -1,0 +1,54 @@
+\subsection*{User minimum}
+Each EV $m$ has an arrival energy $E_m^0$ and a user-defined minimum battery level $E_m^{\min}$. The minimum is expressed as a fraction of the nominal capacity, $E_m^{\min}=\sigma_m E^{\mathrm{cap,org}}$ with $\sigma_m\in[0,1]$. The arrival energy is independent of $\sigma_m$: a conventional EV, and in fact any EV, may arrive with $E_m^0<E_m^{\min}$. This is the case that the extension has to handle.
+
+The energy of EV $m$ at the end of interval $t$ is
+\begin{equation}
+    E_{mt} = E_m^0 + \tau\sum_{s=1}^{t}F_{ms}x_{ms}.
+\end{equation}
+The original model only requires $E_{mt}\ge 0$. The extended model requires
+\begin{equation}
+    E_{mt} \ge \phi_{mt},
+    \label{eq:floor}
+\end{equation}
+where $\phi_{mt}$ is a known lower bound. We use the \emph{strict time-dependent floor}
+\begin{equation}
+    \phi_{mt}
+    = \min\left(E_m^{\min},\;
+        E_m^0 + P^{\max}\tau\,\max\left(0,\,t-t_m^{\mathrm{arr}}\right)
+      \right).
+    \label{eq:strict_floor}
+\end{equation}
+The two arguments of the minimum have a clear interpretation:
+\begin{itemize}
+    \item If the EV arrives above its minimum, $E_m^0\ge E_m^{\min}$, the second argument is already above $E_m^{\min}$ at arrival and $\phi_{mt}=E_m^{\min}$ for all $t$. The EV may charge and discharge, but never below the user minimum.
+    \item If the EV arrives below its minimum, $E_m^0<E_m^{\min}$, the floor starts at $E_m^0$ and rises by $P^{\max}\tau$ per interval. The EV must charge at the maximum rate until it reaches $E_m^{\min}$; before that it cannot discharge. This is the fastest feasible way to reach the user minimum, and the floor is always achievable with the charger limit. Once the minimum is reached, the floor stays at $E_m^{\min}$.
+\end{itemize}
+For $t<t_m^{\mathrm{arr}}$ the EV is not connected and $E_{mt}=E_m^0$; the floor is $\min(E_m^{\min},E_m^0)\le E_m^0$, so \eqref{eq:floor} is satisfied and does not force a negative amount of energy.
+
+For a charging-only EV, $x_{mt}\ge 0$, so the constraint cannot be violated by discharging. It only imposes a minimum charging trajectory; since the final target $\gamma E^{\mathrm{cap,org}}=14.4$~kWh is above every $E_m^{\min}$ used here, this is consistent with the existing final-energy requirement. The new constraint is binding only for a V2G EV that would otherwise use negative $x_{mt}$ to go below the user minimum.
+
+\subsection*{Soft reference floor}
+For comparison we also implement the simpler \emph{soft} floor
+\begin{equation}
+    \phi_{mt}^{\mathrm{soft}} = \min\left(E_m^{\min},E_m^0\right).
+    \label{eq:soft_floor}
+\end{equation}
+It handles an arrival below the minimum by setting the floor to the arrival energy, but it allows an EV that has charged above $E_m^{\min}$ to be discharged back below it later. The strict floor \eqref{eq:strict_floor} does not have this weakness, and it is the variant used as the main extension. The soft variant is kept because it isolates the effect of the charge-up requirement.
+
+Setting $E_m^{\min}=0$ in \eqref{eq:strict_floor} or \eqref{eq:soft_floor} gives $\phi_{mt}=0$ and recovers the original model exactly.
+
+\subsection*{Constraint in the optimisation problem}
+Using \eqref{eq:floor}, the lower energy constraint of the original model,
+\begin{equation}
+    -\!\sum_{s=1}^{t}F_{ms}x_{ms} \le \frac{E_m^0}{\tau},
+\end{equation}
+becomes
+\begin{equation}
+    -\!\sum_{s=1}^{t}F_{ms}x_{ms}
+    \le \frac{E_m^0-\phi_{mt}}{\tau},
+    \qquad m=1,\dots,M,\quad t=1,\dots,24.
+    \label{eq:floor_constraint}
+\end{equation}
+The left-hand side and the matrix structure are unchanged; only the right-hand side is different. This is why the extension can be implemented by changing one block of the constraint matrix and why the problem remains a convex QP.
+
+In the sliding-window local scheme, the same expression is used, but the floor is recomputed at every window from the current time and the arrival time. The current energy at the beginning of the window enters the right-hand side, so the local controller enforces the same physical bound.

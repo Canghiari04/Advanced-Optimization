@@ -1,0 +1,67 @@
+\Cref{tab:soft_strict_local} compares the soft and strict floors at M2 and M4
+for the local scheme. The soft floor uses
+$\phi_{mt}=\min(E_m^{\min},E_m^0)$; the strict floor uses the time-dependent
+expression \eqref{eq:strict_floor}. The strict floor is more restrictive,
+because an EV that arrives below its minimum must charge up before it can
+discharge, and it cannot later return below the minimum.
+
+\input{tables/local_only/soft_strict_local.tex}
+
+\begin{figure}[htbp]
+    \centering
+    \includegraphics[width=0.86\textwidth]{figures/local_min_soft_strict.pdf}
+    \caption{Local total load with the soft and strict floors at (a) M2 and
+    (b) M4.}
+    \label{fig:soft_strict}
+\end{figure}
+
+At M2 the two definitions are close: the strict floor gives a local cost of
+239.32~C\$ and a peak of 1543.5~kW, while the soft floor gives 239.50~C\$ and
+1541.0~kW. The difference is only 0.18~C\$ and 2.5~kW, because at this level
+most EVs still arrive above their minimum, and for those EVs both definitions
+coincide. At M4, where 173 of the 200 EVs arrive below their minimum, the
+difference becomes larger: the strict floor gives 242.66~C\$ and 1552.1~kW,
+while the soft floor gives 239.37~C\$ and 1543.2~kW. The strict floor forces a
+block of charging in the early part of each stay; this is what raises the local
+peak. The soft floor only prevents discharging below the arrival level, so it
+stays lower. The strict floor is nevertheless the definition that guarantees
+that a V2G vehicle is never discharged below the user minimum once it has
+reached it.
+
+\Cref{tab:combined_local} and \Cref{fig:combined} combine the two extensions
+for the local scheme. The price signal and the minimum level act on different
+parts of the schedule: the price decides \emph{when} energy is charged and
+discharged, while the minimum decides \emph{how much} of the arrival energy is
+protected. The combined effect is therefore not simply additive.
+
+\input{tables/local_only/combined_local.tex}
+
+\begin{figure}[htbp]
+    \centering
+    \includegraphics[width=0.86\textwidth]{figures/local_combined.pdf}
+    \caption{Combined effect of the RTP tariff and the very high minimum level
+    on the local total load.}
+    \label{fig:combined}
+\end{figure}
+
+For the TOU tariff, adding the minimum level reduces the local original-price
+cost from 253.72~C\$ at M0 to 246.33~C\$ at M2 and 246.69~C\$ at M4; the local
+peak stays at 1645.4~kW. The tariff cost $J_\pi$ rises from 149.48 to 168.39
+and 204.81~C\$, because the protected energy cannot be used for arbitrage. The
+minimum level removes the evening rebound, but the price signal still creates
+an afternoon charging peak of 1645~kW, which is 140~kW above the base-load
+peak.
+
+For the RTP tariff, the minimum level reduces the local original-price cost
+from 305.96~C\$ at M0 to 297.08~C\$ at M2 and 276.80~C\$ at M4; the local peak
+falls from 1937.0 to 1902.9~kW at M4, but remains far above the base-load peak.
+The afternoon charging peak is driven by the negative RTP adder in hours
+13--15, not by the amount of V2G discharge, so a minimum level that only
+restricts discharge cannot remove it.
+
+The combined results therefore show a clear division of labour: the price
+signal determines the timing and can create new peaks, while the minimum level
+limits the amount of energy that can be shifted and mitigates the cost, but it
+cannot repair a badly aligned price signal. A network operator would need an
+additional peak or feeder constraint to control the afternoon peak under the
+RTP tariff.

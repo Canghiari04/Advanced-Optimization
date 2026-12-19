@@ -1,0 +1,35 @@
+\subsection*{What the extensions show}
+The price extension shows that the local schedule is driven by
+\emph{relative} prices, not by the price level. A time-varying tariff changes
+the schedule: charging moves to cheap hours and discharging moves to expensive
+hours. A schedule optimised for a dynamic tariff is the cheapest local schedule
+under that tariff, but the same schedule can be much more expensive under the
+original price. In the RTP case, the local schedule costs 305.96~C\$ under the
+original price (27.2\% more than the original local schedule) and peaks at
+1937.0~kW. The trade-off between tariff arbitrage and valley filling is
+therefore explicit and measurable, and a price signal that is not aligned with
+the network load can be counter-productive for the local controller.
+
+The minimum-level extension shows that the user constraint can be added without
+losing convexity. The strict floor is a linear constraint and the local scheme
+satisfies it exactly in every scenario. The local cost is U-shaped: it falls at
+low and medium minima, because the floor removes unprofitable over-discharging,
+and rises at high minima, because the EVs must charge above the minimum before
+they can provide V2G. The local peak increases from 1540.8 to 1552.1~kW and is
+always above the base-load peak.
+
+\subsection*{Limitations}
+\begin{itemize}
+    \item The study uses one day, one load forecast and one EV data set. The results are conditional on this scenario.
+    \item The minimum levels are random draws, not measured user preferences. The same random draw is used across scenarios, but a different draw would change the individual trajectories and, to a smaller extent, the aggregate cost.
+    \item The battery-degradation term is disabled ($\beta=0$), as in the reproduced code. With $\beta>0$ the extra cycling caused by V2G and by the charge-up phase would be penalised, which would reduce the benefit of discharging. Because $\beta=0$, the individual schedules are not unique: different per-EV schedules can give the same total load and the same cost, while the reported discharged energy changes. Cost and total load are unique; the discharged energy should be read as one of several optimal solutions.
+    \item The price profiles are illustrative TOU/RTP shapes, not historical market prices. They are zero-mean by construction so that the average price is unchanged.
+    \item The local scheme is uncoordinated: the two groups use the same forecast and ignore each other. This is the reason for the very high RTP peak; a coordinated controller would behave differently.
+    \item There is no feeder-capacity limit and no network model. A real implementation would add a constraint $z_t\le Z^{\max}$ and would need to check whether the minimum level makes the problem infeasible for some hours.
+    \item The strict floor assumes that the EV can charge at $P^{\max}$ from arrival. If the charger is unavailable or the stay is too short, the floor has to be relaxed or the EV has to be excluded from V2G.
+\end{itemize}
+
+\subsection*{Further work}
+Natural next steps are: (i) add a feeder limit and study the feasibility map in the $(Z^{\max},E^{\min})$ plane; (ii) use historical day-ahead prices and a stochastic or robust version of the price; (iii) include a battery-degradation cost and a user utility for the reserve level; (iv) allow a mix of charging-only and V2G EVs and study fairness between users; (v) coordinate the two groups or use a central controller; and (vi) update the price forecast inside the sliding window, so that the local controller reacts to the actual tariff of the next hours rather than to a fixed daily profile.
+
+Overall, the two extensions are simple, linear modifications of the original convex QP. For the local scheme they add a realistic tariff and a realistic user constraint, preserve tractability, and produce schedules that are meaningfully different from the original local model. The final PDF, the MATLAB code and the generated figures and tables are included in the repository.

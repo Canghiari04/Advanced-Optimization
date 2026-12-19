@@ -1,0 +1,40 @@
+\subsection*{Combined model}
+The two extensions can be used together. The combined problem is
+\begin{equation}
+\begin{aligned}
+    \min_{x,z}\quad
+    & J_\delta(x,z)
+    = \sum_{t=1}^{24}\Big[
+        (k_0+\delta_t)(z_t-L_t^{bF}) \\
+    &\qquad\qquad
+        + \frac{k_1}{2}\left(z_t^2-(L_t^{bF})^2\right)
+      \Big]
+      + \beta\sum_{m,t}x_{mt}^2 f_{mt} \\
+    \text{s.t.}\quad
+    & z_t = L_t^{bF} + \sum_{m=1}^{M}x_{mt}f_{mt},
+      \quad t=1,\dots,24, \\
+    & E_m^0+\tau\sum_{s=1}^{t}F_{ms}x_{ms}\ge\phi_{mt},
+      \quad m=1,\dots,M,\; t=1,\dots,24, \\
+    & E_m^0+\tau\sum_{s=1}^{t}F_{ms}x_{ms}\le E^{\mathrm{cap,org}},
+      \quad m=1,\dots,M,\; t=1,\dots,24, \\
+    & E_m^0+\tau\sum_{t=1}^{24}F_{mt}x_{mt}\ge\gamma E^{\mathrm{cap,org}},
+      \quad m=1,\dots,M, \\
+    & 0\le x_{mt}\le P^{\max},
+      \quad m\in\mathcal{M}^{\mathrm{CHG}}, \\
+    & -P^{\max}\le x_{mt}\le P^{\max},
+      \quad m\in\mathcal{M}^{\mathrm{V2G}},
+\end{aligned}
+\label{eq:combined_problem}
+\end{equation}
+with $\phi_{mt}$ given by either \eqref{eq:soft_floor} or \eqref{eq:strict_floor}. The objective is convex because $k_1>0$ and the quadratic term is positive semidefinite; all constraints are linear. The combined problem is therefore a convex quadratic program with the same dimensions as the original one. The only difference in the numerical implementation is the linear objective coefficient and the right-hand side of the lower energy bound.
+
+\subsection*{Implementation}
+The original script \texttt{G\_Main\_cvx.m} is kept unchanged so that the reproduction in \Cref{chap:reproduction} can still be checked. The local extension is implemented in separate, reusable files:
+\begin{itemize}
+    \item \texttt{solve\_local\_cvx.m}: the same grouping and sliding-window logic as \texttt{G\_Main\_cvx.m}, with the extension parameters;
+    \item \texttt{func\_group\_cvx.m}: extended with optional price and floor arguments (the original call still works);
+    \item \texttt{floor\_matrix.m} and \texttt{evaluate\_schedule.m}: floor construction and evaluation of the local schedule;
+    \item \texttt{run\_extensions.m}: runs the scenarios and saves the results;
+    \item \texttt{make\_local\_only\_figures.m} and \texttt{make\_local\_only\_tables.m}: build the local figures and tables used in \Cref{chap:evaluation}.
+\end{itemize}
+The random grouping of the local scheme uses the same seed as in the reproduction (\texttt{rng(1)}). The per-vehicle minimum levels are drawn once with \texttt{rng(2)} from $\sigma_m\sim\mathcal{U}[\sigma_{\min},\sigma_{\max}]$ and the same draw is reused in every minimum-level scenario, so the scenarios are nested and comparable.

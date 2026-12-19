@@ -1,0 +1,72 @@
+\Cref{tab:min_local} reports the minimum-level scenarios with the original
+price for the local scheme. The second column is the realised mean of
+$E_m^{\min}$ and the third column is the number of EVs that arrive below their
+own minimum. This number grows from 0 at M0 to 173 at M4, which is exactly the
+situation that the extension is designed for.
+
+\input{tables/local_only/min_local.tex}
+
+\begin{figure}[htbp]
+    \centering
+    \includegraphics[width=0.86\textwidth]{figures/local_min_cost_peak.pdf}
+    \caption{Minimum battery level with the original price for the local
+    scheme: (a) total cost and (b) peak load. The dashed line in (b) is the
+    base-load peak.}
+    \label{fig:min_cost_peak}
+\end{figure}
+
+\begin{figure}[htbp]
+    \centering
+    \includegraphics[width=0.86\textwidth]{figures/local_min_discharged.pdf}
+    \caption{Energy discharged by V2G in the local scheme as a function of the
+    mean minimum level (original price).}
+    \label{fig:min_discharged}
+\end{figure}
+
+\begin{figure}[htbp]
+    \centering
+    \includegraphics[width=0.86\textwidth]{figures/local_min_profiles.pdf}
+    \caption{Local total load for no minimum, a medium minimum and a very high
+    minimum (original price).}
+    \label{fig:min_profiles}
+\end{figure}
+
+The local cost is U-shaped in the minimum level. At M1 and M2 it falls from
+240.60 to 240.31 and 239.32~C\$, because the floor prevents part of the
+unprofitable over-discharging of the uncoordinated local scheme. At M3 it rises
+to 240.09~C\$ and at M4 to 242.66~C\$. The local peak increases monotonically from 1540.8 to
+1552.1~kW; it is always above the 1505~kW base-load peak. At M4 the local
+discharged energy falls from 867.4 to 378.8~kWh, because the strict floor
+protects the energy that the EV arrived with.
+
+The strict floor is satisfied by the local scheme in all scenarios: the number
+of violations is zero. The floor therefore does not make the local problem
+infeasible; it changes the trade-off between the reserve and the V2G revenue.
+
+\begin{figure}[htbp]
+    \centering
+    \includegraphics[width=0.86\textwidth]{figures/local_min_example_ev.pdf}
+    \caption{Example EV that arrives below its minimum: (a) local energy
+    trajectory in the original model and with the strict floor and (b) the
+    corresponding local charging/discharging power. The floor is the dashed
+    step line. With $\beta=0$ the individual schedule is not unique; the
+    figure shows one optimal solution.}
+    \label{fig:min_example}
+\end{figure}
+
+\Cref{fig:min_example} shows a single EV that arrives at 9.3~kWh with a minimum
+of 11.9~kWh. In the original local schedule it is discharged down to 1.0~kWh;
+with the strict floor it first charges above the minimum and never goes below
+it afterwards. This is the physical meaning of the per-vehicle minimum and it
+is visible in the individual trajectory even when the aggregate cost change is
+moderate.
+
+\begin{figure}[htbp]
+    \centering
+    \includegraphics[width=0.86\textwidth]{figures/local_min_arrivals.pdf}
+    \caption{Arrival energy $E_m^0$ versus the minimum level $E_m^{\min}$ for
+    the M4 scenario. Points below the diagonal are EVs that arrive below their
+    own minimum; they are allowed to do so, but they must charge above the
+    minimum before they can discharge.}
+    \label{fig:min_arrivals}
+\end{figure}

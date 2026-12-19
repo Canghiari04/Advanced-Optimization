@@ -1,0 +1,18 @@
+\begin{table}[htbp]
+\centering
+\footnotesize
+\setlength{\tabcolsep}{4pt}
+\begin{tabular}{llccccc}
+\toprule
+\textbf{Minimum} & \textbf{Floor} & \multicolumn{2}{c}{\textbf{Total cost [C\$]}} & \multicolumn{2}{c}{\textbf{Peak [kW]}} & \textbf{Equal} \\
+ & & Local & Equal & Local & Equal & \textbf{viol.} \\
+\midrule
+M2 (medium) & strict & 239.32 & 261.88 & 1543.5 & 1595.3 & 128 \\
+M2 (medium) & soft & 239.50 & 261.88 & 1541.0 & 1595.3 & 30 \\
+\midrule
+M4 (very high) & strict & 242.66 & 261.88 & 1552.1 & 1595.3 & 514 \\
+M4 (very high) & soft & 239.37 & 261.88 & 1543.2 & 1595.3 & 48 \\
+\bottomrule
+\end{tabular}
+\caption{Soft arrival-level floor versus strict time-dependent floor without the global scheme.}\label{tab:soft_strict_noglobal}
+\end{table}

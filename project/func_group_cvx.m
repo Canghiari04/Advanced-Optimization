@@ -1,4 +1,4 @@
-function x=func_group_cvx(Current_T, Par_set, Current_EV, Current_slot, P_L_b_mic)
+function x=func_group_cvx(Current_T, Par_set, Current_EV, Current_slot, P_L_b_mic, pi_all, floor_mode)
 
 %     save T_Par_set.txt Par_set -ascii;
 %     save T_Current_EV.txt Current_EV -ascii;
@@ -28,10 +28,28 @@ max_CHG_EV=Par_set(7); % the CHG EVs, from No. 1 to No. num_CHG_EV, the other ar
 k_0=Par_set(8);
 k_1=Par_set(9);
 
-Cap_battery=gamma*Cap_battery_org;
-
 num_slot=length(Current_slot);
 num_EV=length(Current_EV(:,1));
+
+% ---- extension arguments -------------------------------------------------
+% pi_all    : full 24-hour price vector (k_0 reproduces the original model)
+% floor_mode: 'none', 'soft' or 'strict' (see solve_global_cvx.m)
+if nargin < 6 || isempty(pi_all)
+    pi_all = k_0*ones(24,1);
+end
+if nargin < 7 || isempty(floor_mode)
+    floor_mode = 'none';
+end
+pi_win = pi_all(Current_slot);
+
+% column 9 of Current_EV carries E_min; column 2 is the arrival energy E0
+E_min = zeros(num_EV,1);
+if size(Current_EV,2) >= 9
+    E_min = Current_EV(:,9);
+end
+E0 = Current_EV(:,2);
+
+Cap_battery=gamma*Cap_battery_org;
 
 % determine the number of CHG EVs in the Current_EV matrix
 num_CHG_EV=0;
@@ -108,9 +126,33 @@ for i=1:num_slot
     end
 end
 In_1=-1*In_1;  % the first inequality, left side
-In_b1=zeros(num_EV*num_slot, 1);    % the first inequality, right side, [EV1_slot1, EV2_slot1, ..., EV1_slot2, EV2_slot2,...]'
+% Lower energy bound E_t >= floor_t.  Without the extension floor_t = 0 and
+% this is the original constraint E_t >= 0.
+floor_E=zeros(num_EV,num_slot);
+switch lower(floor_mode)
+    case 'none'
+        floor_E=zeros(num_EV,num_slot);
+    case 'soft'
+        floor_E=repmat(min(E_min,E0),1,num_slot);
+    case 'strict'
+        for j=1:num_EV
+            arr=Current_EV(j,4);
+            for i=1:num_slot
+                gt=Current_T+i-1;
+                if gt<arr
+                    floor_E(j,i)=min(E_min(j),E0(j));
+                else
+                    floor_E(j,i)=min(E_min(j),E0(j)+P_max*(gt-arr));
+                end
+            end
+        end
+    otherwise
+        error('Unknown floor_mode %s',floor_mode);
+end
+In_b1=zeros(num_EV*num_slot, 1);    % the first inequality, right side
 for i=1:num_slot
-    In_b1( (i-1)*num_EV+1:(i-1)*num_EV+num_EV, 1 )= (1/tau)*Current_EV(:,3); 
+    In_b1( (i-1)*num_EV+1:(i-1)*num_EV+num_EV, 1 )= ...
+        (1/tau)*(Current_EV(:,3)-floor_E(:,i));
 end
 
 % 2) the second inequality
@@ -163,9 +205,9 @@ end
 %******** solve the optimization problem using CVX tool
 % *****************************************************************
 % quadratic program
-cvx_begin
+cvx_begin quiet
     variable x(num_OptVar);
-    minimize(  k_0*sum(pow_p(x(1:num_slot),1)) + (k_1/2)*sum(pow_p(x(1:num_slot),2)) + beta*sum(square(F1)*square(x(num_slot+1:num_OptVar))) )
+    minimize(  sum(pi_win.*x(1:num_slot)) + (k_1/2)*sum(square(x(1:num_slot))) + beta*sum(square(F1(:)).*square(x(num_slot+1:num_OptVar))) )
 %     minimize( quad_form(x,H_1) )
     Eq_L * x == Eq_R;
     InEq_L * x <= InEq_R;

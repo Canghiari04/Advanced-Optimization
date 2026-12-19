@@ -1,0 +1,319 @@
+\documentclass[11pt,a4paper]{article}
+
+\usepackage[utf8]{inputenc}
+\usepackage[english]{babel}
+\usepackage[a4paper,margin=2.5cm]{geometry}
+\usepackage{parskip}
+\usepackage{graphicx}
+\usepackage{float}
+\usepackage{booktabs}
+\usepackage{tabularx}
+\usepackage{amsmath}
+\usepackage{amssymb}
+\usepackage{enumitem}
+\setlist[itemize]{noitemsep,topsep=2pt}
+\setlist[enumerate]{noitemsep,topsep=2pt}
+\usepackage[font=footnotesize,labelfont=bf]{caption}
+\usepackage[hidelinks]{hyperref}
+\usepackage[capitalize,noabbrev]{cleveref}
+
+\title{Extension Results without the Global Scheme\\[0.3cm]
+\large Time-varying electricity prices and per-vehicle minimum battery levels}
+\author{Matteo Canghiari \and Matic \v{S}ulc}
+\date{Advanced Optimization (T610036101)}
+
+\begin{document}
+
+\begin{titlepage}
+    \centering
+    \vspace*{2cm}
+    \includegraphics[width=0.25\textwidth]{figures/sdu_logo.png}\\[1.5cm]
+    {\Large University of Southern Denmark\par}
+    {\large Faculty of Engineering\par}
+    \vspace{2cm}
+    {\large Advanced Optimization (T610036101)\par}
+    \vspace{0.5cm}
+    {\huge\bfseries Extension Results without the Global Scheme\par}
+    \vspace{0.4cm}
+    {\Large Time-varying electricity prices and per-vehicle minimum battery levels\par}
+    \vspace{2cm}
+    {\large Matteo Canghiari \\ Matic \v{S}ulc\par}
+    \vfill
+\end{titlepage}
+
+\tableofcontents
+\newpage
+
+\section{Scope and model summary}
+This report contains the numerical results of the two model extensions for the
+\emph{locally optimal} scheme and the \emph{equal-allocation} benchmark. The
+globally optimal scheme is intentionally excluded. The original model and the
+reproduction are documented in \texttt{main.pdf}; the present document is
+self-contained for the local and equal-allocation results.
+
+The marginal price in interval \(t\) is
+\begin{equation}
+    p_t(z_t)=k_0+k_1z_t+\delta_t,
+\end{equation}
+where \(\delta_t\) is a known hourly price adder. The original model is recovered
+with \(\delta_t=0\). The objective is
+\begin{equation}
+    J_\delta(x,z)
+    =\sum_{t=1}^{24}\left[
+        (k_0+\delta_t)(z_t-L_t^{bF})
+        +\frac{k_1}{2}\left(z_t^2-(L_t^{bF})^2\right)
+      \right]
+      +\beta\sum_{m,t}x_{mt}^2f_{mt}.
+\end{equation}
+
+Each EV \(m\) has a minimum battery level
+\begin{equation}
+    E_m^{\min}=\sigma_m\,16\ \text{kWh},\qquad
+    \sigma_m\sim\mathcal{U}[\sigma_{\min},\sigma_{\max}],
+\end{equation}
+and the strict time-dependent floor is
+\begin{equation}
+    \phi_{mt}
+    =\min\left(E_m^{\min},\;
+        E_m^0+P^{\max}\tau\max(0,t-t_m^{\mathrm{arr}})
+      \right).
+\end{equation}
+The corresponding energy constraint is
+\begin{equation}
+    E_m^0+\tau\sum_{s=1}^{t}F_{ms}x_{ms}\ge\phi_{mt}.
+\end{equation}
+An EV may arrive below \(E_m^{\min}\); with the strict floor it must charge at
+the maximum rate until the minimum is reached and cannot discharge before that.
+The soft reference floor is
+\begin{equation}
+    \phi_{mt}^{\mathrm{soft}}=\min\left(E_m^{\min},E_m^0\right).
+\end{equation}
+It protects the arrival energy but allows an EV that has charged above
+\(E_m^{\min}\) to be discharged back below it later.
+
+\section{Scenario design}
+All scenarios use the same 200 EVs, the 24-hour Toronto base load, the same
+forecast, \(P^{\max}=5\)~kW, a 16~kWh battery and a target energy of
+\(0.9\cdot16=14.4\)~kWh. The local scheme uses the same two groups of 100 EVs
+and the same grouping seed as the original reproduction.
+
+\begin{center}
+\footnotesize
+\begin{tabular}{lccc}
+\toprule
+\textbf{Level} & \([\sigma_{\min},\sigma_{\max}]\) & \textbf{Mean \(E^{\min}\) [kWh]} & \textbf{Range} \\
+\midrule
+M0 (none) & \([0,0]\) & 0 & 0\% \\
+M1 (low) & \([0.10,0.25]\) & 2.8 & 10--25\% \\
+M2 (medium) & \([0.25,0.45]\) & 5.6 & 25--45\% \\
+M3 (high) & \([0.40,0.60]\) & 8.0 & 40--60\% \\
+M4 (very high) & \([0.55,0.75]\) & 10.4 & 55--75\% \\
+\bottomrule
+\end{tabular}
+\end{center}
+
+The price cases are the original price (\(\delta_t=0\)), a TOU tariff with
+\(\delta_t=-0.05\)~C\$/kWh at night and \(+0.08\)~C\$/kWh in the evening, and an
+RTP-like profile with a night valley and morning/evening peaks. Both dynamic
+profiles have zero mean.
+
+\begin{figure}[htbp]
+    \centering
+    \includegraphics[width=0.86\textwidth]{figures/noglobal_price_profiles.pdf}
+    \caption{Price adders and resulting marginal price at the base load.}
+    \label{fig:noglobal_price_profiles}
+\end{figure}
+
+The local scheme is the sliding-window optimisation of the course code. The
+equal-allocation heuristic spreads the charging uniformly over the parking
+time and uses one discharge slot; it is included as a benchmark and does not
+enforce the minimum level.
+
+\section{Results: time-varying electricity price}
+\Cref{tab:price_noglobal} reports the price-only results without a minimum
+level. The table gives both the objective under the tariff that is minimised,
+\(J_\pi\), and the original-price objective \(J_0\) of the same schedule.
+
+\input{tables/without_global/price_noglobal.tex}
+
+\begin{figure}[htbp]
+    \centering
+    \includegraphics[width=0.86\textwidth]{figures/noglobal_price_loads.pdf}
+    \caption{Local scheme for the three price cases without a minimum level:
+    (a) total load and (b) local EV charging load.}
+    \label{fig:noglobal_price_loads}
+\end{figure}
+
+\begin{figure}[htbp]
+    \centering
+    \includegraphics[width=0.86\textwidth]{figures/noglobal_price_costs.pdf}
+    \caption{Total cost of the local and equal-allocation schemes for the
+    three price cases. (a) Cost under the tariff that each schedule minimises.
+    (b) The same schedules evaluated with the original price.}
+    \label{fig:noglobal_price_costs}
+\end{figure}
+
+The local scheme reacts strongly to the dynamic tariffs. At \(M0\) the original
+local schedule costs \(240.60\)~C\$, has a peak of 1540.8~kW and discharges
+867.4~kWh. Under TOU the local cost under its own tariff is \(149.48\)~C\$, but
+the original-price cost rises to \(253.72\)~C\$ (+13.12~C\$, +5.5\%) and the
+peak reaches 1645.4~kW. The TOU schedule discharges during the expensive
+evening hours and recharges afterwards, creating a rebound peak.
+
+The RTP signal is much stronger. The local RTP schedule has
+\(J_\pi=138.85\)~C\$, but its original-price cost is \(305.96\)~C\$
+(+65.36~C\$, +27.2\% relative to the original local schedule) and its peak
+reaches 1937.0~kW, 432~kW above the base-load peak. The local scheme charges
+in the cheap afternoon hours when the base load is already high and discharges
+at the morning and evening price peaks. This is the uncoordinated behaviour of
+the local scheme: the two groups react to the same price signal without
+coordinating.
+
+The equal-allocation heuristic is less exposed to the price signal. Its
+original-price cost is 261.88~C\$ for the original price, 262.08~C\$ for TOU and
+268.32~C\$ for RTP; its peak is 1595.3, 1616.8 and 1618.0~kW. It is not
+optimised for any tariff, but it avoids the extreme afternoon charging of the
+local RTP schedule.
+
+\section{Results: minimum battery level}
+\Cref{tab:min_noglobal} reports the minimum-level scenarios with the original
+price. The number of EVs arriving below their own minimum grows from 0 at
+\(M0\) to 173 at \(M4\), which is exactly the situation the extension is
+designed for.
+
+\input{tables/without_global/min_noglobal.tex}
+
+\begin{figure}[htbp]
+    \centering
+    \includegraphics[width=0.86\textwidth]{figures/noglobal_min_cost_peak.pdf}
+    \caption{Minimum battery level with the original price: (a) local and
+    equal-allocation cost and (b) peak load. The dashed line in (b) is the
+    base-load peak.}
+    \label{fig:noglobal_min_cost_peak}
+\end{figure}
+
+\begin{figure}[htbp]
+    \centering
+    \includegraphics[width=0.86\textwidth]{figures/noglobal_min_profiles.pdf}
+    \caption{Local total load for no minimum, a medium minimum and a very high
+    minimum (original price).}
+    \label{fig:noglobal_min_profiles}
+\end{figure}
+
+The local cost is U-shaped in the minimum level. At \(M1\) and \(M2\) it falls
+from 240.60 to 240.31 and 239.32~C\$, because the floor prevents part of the
+unprofitable over-discharging of the uncoordinated local scheme. At \(M3\) it
+rises to 240.09~C\$ and at \(M4\) to 242.66~C\$. The local peak increases
+monotonically from 1540.8 to 1552.1~kW; it is always above the 1505~kW
+base-load peak. At \(M4\) the local discharged energy falls from 867.4 to
+378.8~kWh.
+
+\begin{figure}[htbp]
+    \centering
+    \includegraphics[width=0.86\textwidth]{figures/noglobal_min_discharged.pdf}
+    \caption{Energy discharged by V2G in the local scheme as a function of the
+    mean minimum level (original price). The equal-allocation schedule is
+    shown as a constant benchmark.}
+    \label{fig:noglobal_min_discharged}
+\end{figure}
+
+The equal-allocation schedule does not react to the minimum level: its cost
+and peak are constant. Only its violation count changes, from 0 at \(M0\) to
+514 EV-interval pairs at \(M4\). The heuristic is therefore not a feasible
+benchmark for the extended model once users impose a minimum.
+
+\begin{figure}[htbp]
+    \centering
+    \includegraphics[width=0.86\textwidth]{figures/noglobal_min_example_ev.pdf}
+    \caption{Example EV that arrives below its minimum: (a) local energy
+    trajectory in the original model and with the strict floor and (b) the
+    corresponding local charging/discharging power. With \(\beta=0\) the
+    individual schedule is not unique; one optimal solution is shown.}
+    \label{fig:noglobal_min_example}
+\end{figure}
+
+\Cref{fig:noglobal_min_example} shows a single EV that arrives at 9.3~kWh with
+a minimum of 11.9~kWh. In the original local schedule it is discharged down to
+1.0~kWh; with the strict floor it first charges above the minimum and never
+goes below it afterwards.
+
+\begin{figure}[htbp]
+    \centering
+    \includegraphics[width=0.86\textwidth]{figures/noglobal_min_arrivals.pdf}
+    \caption{Arrival energy versus minimum level for the M4 scenario. Points
+    below the diagonal are EVs that arrive below their own minimum.}
+    \label{fig:noglobal_min_arrivals}
+\end{figure}
+
+\section{Soft versus strict floor and combined effects}
+\Cref{tab:soft_strict_noglobal} compares the two floor definitions. At \(M2\)
+the strict local cost is 239.32~C\$ and the peak 1543.5~kW; the soft floor gives
+239.50~C\$ and 1541.0~kW. The difference is small because most EVs still
+arrive above their minimum. At \(M4\), where 173 EVs arrive below their
+minimum, the strict floor gives 242.66~C\$ and 1552.1~kW, while the soft floor
+gives 239.37~C\$ and 1543.2~kW. The strict floor is more restrictive because
+it forces the charge-up phase; the soft floor only protects the arrival level.
+
+\input{tables/without_global/soft_strict_noglobal.tex}
+
+\begin{figure}[htbp]
+    \centering
+    \includegraphics[width=0.86\textwidth]{figures/noglobal_min_soft_strict.pdf}
+    \caption{Local total load with the soft and strict floors at (a) M2 and
+    (b) M4.}
+    \label{fig:noglobal_min_soft_strict}
+\end{figure}
+
+\Cref{tab:combined_noglobal} and \Cref{fig:noglobal_combined} combine the two
+extensions. The price signal decides when energy is shifted; the minimum level
+decides how much energy is protected. The combined effect is not additive.
+
+\input{tables/without_global/combined_noglobal.tex}
+
+\begin{figure}[htbp]
+    \centering
+    \includegraphics[width=0.86\textwidth]{figures/noglobal_combined.pdf}
+    \caption{Combined effect of the RTP tariff and the very high minimum level
+    on the local total load.}
+    \label{fig:noglobal_combined}
+\end{figure}
+
+For TOU, adding the minimum level reduces the local original-price cost from
+253.72~C\$ at \(M0\) to 246.33~C\$ at \(M2\) and 246.69~C\$ at \(M4\); the peak
+stays at 1645.4~kW. The tariff cost \(J_\pi\) rises from 149.48 to 168.39 and
+204.81~C\$, because the protected energy cannot be used for arbitrage. For RTP,
+the local original-price cost falls from 305.96~C\$ at \(M0\) to 297.08~C\$ at
+\(M2\) and 276.80~C\$ at \(M4\); the peak falls from 1937.0 to 1902.9~kW at
+\(M4\), but remains far above the base-load peak. The afternoon charging peak
+is driven by the negative RTP adder, not by the amount of V2G discharge, so the
+minimum level cannot remove it.
+
+\section{Discussion and limitations}
+In this report, the local scheme is the only optimisation scheme in the
+comparison. It is more exposed to the price signal than the equal-allocation
+heuristic: a misaligned tariff can increase both its original-price cost and its
+peak. The minimum-level constraint can improve the local cost at low and medium
+levels by reducing unprofitable over-discharging, but at high levels it forces
+early charging and raises the peak.
+
+The equal-allocation heuristic is not floor-compliant. It ignores the minimum
+level, so its cost and peak are constant and its violation count grows with the
+minimum. It remains useful as a simple benchmark, but not as a feasible schedule
+for the extended model.
+
+The limitations are the same as in the full report: one day and one EV data set,
+illustrative price profiles, \(\beta=0\) (no battery-degradation cost, hence
+non-unique individual schedules), and no feeder-capacity constraint. The local
+scheme also ignores coordination between the two groups, which explains its
+strong reaction to the RTP signal.
+
+\appendix
+\section{Reproduction}
+The results are generated from \texttt{extension\_results.mat} in the
+\texttt{reproduce} folder. The figures and tables in this document are produced
+by the scripts \texttt{make\_without\_global\_figures.m} and
+\texttt{make\_without\_global\_tables.m} in the \texttt{project} folder. The
+document is compiled with \texttt{latexmk -pdf without\_global.tex} from the
+\texttt{paper\_review} directory.
+
+\end{document}

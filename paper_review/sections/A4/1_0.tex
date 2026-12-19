@@ -1,15 +1,10 @@
-Ideas:
-- introduce photovoltaics?
-solar lowers the load grid has to supply during the day
-replace base load with net load that is a bell shape (peak at noon)
-in code just change the line where base load is defined
+The sensitivity study showed that a uniform change of the electricity price cannot change the schedule. The first extension therefore makes the price genuinely time-dependent: the marginal price is allowed to follow a daily profile that is not tied to the base load. This represents a time-of-use (TOU) or real-time-price (RTP) tariff, in which the same amount of energy can be cheap at night and expensive in the evening.
 
-- feeder capacity limits
-transformers/feeders can only carry XXX kW, so we cant go over this in total load
-idk?
+The second extension adds a user-side constraint that is missing in the original model. In the paper a V2G vehicle may in principle be discharged down to zero energy, because only $E_{mt}\ge 0$ is imposed. This is not acceptable for a real user, who wants a reserve for the next trip. We therefore introduce a per-vehicle minimum battery level $E_m^{\min}$ and require that a V2G vehicle never discharges below it. A conventional charging-only EV may arrive with less energy than its minimum; it must then charge above the minimum and is never allowed to discharge anyway.
 
-- minimum battery level?
-V2G users dont want their car drained!
-
-- no V2G during some hours?
-only allow discharging in specific hours, need to check how this affects the load
+Both changes are \emph{linear} modifications of the original convex quadratic program:
+\begin{itemize}
+    \item the time-varying price only changes the linear coefficient of $z_t$ in the objective;
+    \item the minimum level only changes the right-hand side of the lower energy bound.
+\end{itemize}
+The extended problem therefore remains a convex QP and can still be solved with CVX/SDPT3. This is important: the extensions add realism without making the model intractable.

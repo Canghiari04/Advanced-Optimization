@@ -1,0 +1,25 @@
+The second sensitivity parameter in the assignment is the electricity price. In the original model the marginal price in interval $t$ is
+\begin{equation}
+    p_t(z_t) = k_0 + k_1 z_t,
+\end{equation}
+so the price already changes with the total load: expensive hours are the hours with a high demand. A first, natural experiment is therefore a \emph{uniform} change of all prices, $p_t(z_t)\mapsto \alpha\,p_t(z_t)$ with $\alpha>0$. This is equivalent to replacing $(k_0,k_1)$ by $(\alpha k_0,\alpha k_1)$.
+
+Because the whole objective is multiplied by the positive constant $\alpha$, the feasible set does not change and the minimiser does not change either:
+\begin{equation}
+    \operatorname*{arg\,min}_{x,z}\; \alpha J_0(x,z)
+    = \operatorname*{arg\,min}_{x,z}\; J_0(x,z).
+\end{equation}
+Only the reported objective value scales. \Cref{tab:price_scale} and \Cref{fig:price_scale} show this for $\alpha\in[0.5,2]$. The schedules of all three schemes are exactly the same for every $\alpha$; the global cost, for example, grows linearly from 118.63 to 474.51~C\$.
+
+\begin{figure}[htbp]
+    \centering
+    \includegraphics[width=0.85\textwidth]{figures/sens_price_scale.pdf}
+    \caption{Effect of a uniform price factor $\alpha$. The objective scales linearly with $\alpha$; the optimal schedules, and therefore the peak loads, are unchanged.}
+    \label{fig:price_scale}
+\end{figure}
+
+\input{tables/price_scale.tex}
+
+The same argument holds for an additive constant price: since the total energy delivered to the EVs is fixed by the final-energy constraint, adding a constant to every hourly price only adds a constant to the objective. A price change that is identical in every hour can therefore not change the schedule.
+
+This is an important negative result: in this model, a meaningful price sensitivity requires a change in the \emph{relative} prices between hours. The original price is already load-dependent, but it is tied to the base load. In reality, day-ahead and time-of-use tariffs vary independently of the base load: they have a night valley, a morning ramp and an evening peak, and they can make an hour expensive even when the load is not at its maximum. This observation motivates the time-varying tariff that is introduced as a model extension in \Cref{chap:extension}.

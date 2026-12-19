@@ -1,0 +1,15 @@
+scenario,price,min_level,floor,global_J0,global_Jpi,local_J0,local_Jpi,equal_J0,equal_Jpi,global_peak,local_peak,equal_peak,global_discharged,local_discharged,mean_E_min,below_min,viol_global,viol_local,viol_equal
+Original price | M0 (none) | strict,Original price,M0 (none),strict,237.2558,237.2558,240.6024,240.6024,261.8818,261.8818,1469.77,1540.83,1595.33,644.45,867.43,0.000,0,0,0,0
+Original price | M1 (low) | strict,Original price,M1 (low),strict,237.2558,237.2558,240.3091,240.3091,261.8818,261.8818,1469.77,1540.83,1595.33,672.44,816.38,2.721,42,0,0,36
+Original price | M2 (medium) | strict,Original price,M2 (medium),strict,237.4459,237.4459,239.3210,239.3210,261.8818,261.8818,1478.78,1543.46,1595.33,613.94,651.23,5.495,89,0,0,128
+Original price | M3 (high) | strict,Original price,M3 (high),strict,238.9471,238.9471,240.0894,240.0894,261.8818,261.8818,1496.65,1547.88,1595.33,482.75,503.99,7.895,129,0,0,268
+Original price | M4 (very high) | strict,Original price,M4 (very high),strict,242.0777,242.0777,242.6589,242.6589,261.8818,261.8818,1514.74,1552.08,1595.33,371.54,378.75,10.295,173,0,0,514
+TOU tariff | M0 (none) | strict,TOU tariff,M0 (none),strict,251.5146,147.2812,253.7155,149.4822,262.0823,260.2433,1644.28,1645.44,1616.80,995.90,1132.33,0.000,0,0,0,0
+TOU tariff | M2 (medium) | strict,TOU tariff,M2 (medium),strict,244.9565,167.0216,246.3277,168.3928,262.0823,260.2433,1612.91,1645.43,1616.80,740.97,790.77,5.495,89,0,0,97
+TOU tariff | M4 (very high) | strict,TOU tariff,M4 (very high),strict,245.8692,203.9935,246.6893,204.8135,262.0823,260.2433,1612.91,1645.43,1616.80,476.63,496.64,10.295,173,0,0,448
+RTP tariff | M0 (none) | strict,RTP tariff,M0 (none),strict,273.0719,130.4240,305.9556,138.8488,268.3179,256.1040,1748.47,1936.99,1617.97,1287.69,1678.78,0.000,0,0,0,0
+RTP tariff | M2 (medium) | strict,RTP tariff,M2 (medium),strict,264.3953,150.1032,297.0777,157.6157,268.3179,256.1040,1748.47,1936.97,1617.97,917.63,1299.33,5.495,89,0,0,84
+RTP tariff | M4 (very high) | strict,RTP tariff,M4 (very high),strict,263.2406,186.2686,276.7969,188.9732,268.3179,256.1040,1748.47,1902.92,1617.97,630.07,744.71,10.295,173,0,0,441
+Original price | M2 (medium) | soft,Original price,M2 (medium),soft,237.2707,237.2707,239.5032,239.5032,261.8818,261.8818,1470.02,1541.02,1595.33,641.28,691.05,5.495,89,0,0,30
+Original price | M4 (very high) | soft,Original price,M4 (very high),soft,237.9390,237.9390,239.3721,239.3721,261.8818,261.8818,1484.83,1543.20,1595.33,492.33,516.68,10.295,173,0,0,48
+RTP tariff | M2 (medium) | soft,RTP tariff,M2 (medium),soft,265.5301,143.9457,298.6813,151.5971,268.3179,256.1040,1748.47,1936.99,1617.97,968.88,1336.62,5.495,89,0,0,16

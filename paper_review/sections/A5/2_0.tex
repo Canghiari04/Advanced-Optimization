@@ -1,0 +1,53 @@
+\Cref{tab:price_local} reports the three price cases without a minimum battery
+level for the local scheme. The table gives both the objective that is
+minimised, $J_\pi$, and the original-price objective $J_0$ of the same
+schedule.
+
+\input{tables/local_only/price_local.tex}
+
+\begin{figure}[htbp]
+    \centering
+    \includegraphics[width=0.86\textwidth]{figures/local_price_loads.pdf}
+    \caption{Local scheme for the three price cases without a minimum level:
+    (a) total load and (b) local EV charging load. Positive values are
+    charging, negative values are V2G discharge.}
+    \label{fig:price_loads}
+\end{figure}
+
+\begin{figure}[htbp]
+    \centering
+    \includegraphics[width=0.86\textwidth]{figures/local_price_costs.pdf}
+    \caption{Total cost of the local scheme for the three price cases.
+    (a) Cost under the tariff that each schedule minimises. (b) The same
+    schedules evaluated with the original price.}
+    \label{fig:price_costs}
+\end{figure}
+
+The dynamic tariffs change the local schedule dramatically. At \(M0\) the
+original local schedule has \(J_\pi=J_0=240.60\)~C\$, a peak of 1540.8~kW and
+a discharged energy of 867.4~kWh. The TOU local schedule has
+\(J_\pi=149.48\)~C\$, so it is 91.12~C\$ cheaper under the tariff it is
+optimised for. Under the original price, however, the same schedule costs
+\(J_0=253.72\)~C\$, i.e.\ 13.12~C\$ (+5.5\%) more than the original local
+schedule, and its peak is 1645.4~kW, i.e.\ 104.6~kW higher than the original
+local peak. The TOU schedule charges before the evening peak (hours 15--16) and
+discharges during the expensive hours 17--21; it then recharges again at
+22--24, which creates a second peak of 1644.3~kW at hour 22.
+
+The RTP signal is even stronger. The local RTP schedule has
+\(J_\pi=138.85\)~C\$, but its original-price cost is \(305.96\)~C\$
+(+65.36~C\$, +27.2\% relative to the original local schedule) and its peak
+reaches 1937.0~kW, 432~kW above the base-load peak. The local scheme charges
+in the cheap afternoon hours when the base load is already high and discharges
+at the morning and evening price peaks. The two groups react to the same price
+signal without coordinating, so the afternoon charging is concentrated and the
+peak is very high.
+
+The comparison of $J_\pi$ and $J_0$ separates the two effects. A schedule
+optimised for a dynamic tariff is, by construction, the cheapest local schedule
+under that tariff; its $J_\pi$ is lower than the $J_\pi$ of the original local
+schedule. Under the original price, however, the same schedule is much more
+expensive, because it no longer minimises the original objective. This is the
+price of tariff arbitrage. A time-varying tariff that is not aligned with the
+base load therefore breaks the valley-filling property of the original local
+schedule and can create new peaks.
