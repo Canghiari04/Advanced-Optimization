@@ -332,3 +332,5 @@ TSWLatexianTemp*
 
 # Utilities for the project
 /utilities/
+reproduce/*.png
+/open_code_changes/
