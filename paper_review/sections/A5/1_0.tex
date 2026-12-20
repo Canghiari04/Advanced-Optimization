@@ -1,9 +1,8 @@
-All scenarios use the same 200~EVs, the same 24-hour Toronto base load and the same forecast as the reproduction in \Cref{chap:reproduction}. The battery is 16~kWh, the target energy is $0.9\cdot16=14.4$~kWh, the charger limit is $P^{\max}=5$~kW and all EVs are V2G capable (the original parameter \texttt{P\_Chg}=0). The only changes between scenarios are the price adder $\delta_t$ and the minimum level $E_m^{\min}$.
+All scenarios use the same 200~EVs, the same 24-hour Toronto base load and the same forecast as the reproduction in \Cref{chap:reproduction}. The battery capacity is 16~kWh, each EV must reach at least $\gamma=0.9$ of its capacity ($14.4$~kWh) at departure, the charger limit is $P^{\max}=5$~kW and all EVs are V2G capable (the original parameter \texttt{P\_Chg}=0). The only changes between scenarios are the price adder $\delta_t$ and the minimum level $E_m^{\min}$.
 
 This chapter reports the results of the \emph{locally optimal} scheme only. The sliding-window controller splits the EVs into two groups of 100, solves the window problem of each group and applies only the first interval of the solution. Each group uses its own forecast and ignores the other group.
 
-\subsection*{Minimum-level scenarios}
-The minimum is drawn once per EV from a uniform distribution on $[\sigma_{\min},\sigma_{\max}]$ and multiplied by the nominal capacity:
+\paragraph{Minimum-level scenarios.} The minimum is drawn once per EV from a uniform distribution on $[\sigma_{\min},\sigma_{\max}]$ and multiplied by the nominal capacity:
 \begin{equation}
     E_m^{\min}=\sigma_m\cdot 16\ \text{kWh},\qquad
     \sigma_m\sim\mathcal{U}[\sigma_{\min},\sigma_{\max}].
@@ -13,7 +12,8 @@ The five levels are:
 \footnotesize
 \begin{tabular}{lccc}
 \toprule
-\textbf{Level} & $[\sigma_{\min},\sigma_{\max}]$ & \textbf{Mean $E^{\min}$ [kWh]} & \textbf{Range} \\
+\textbf{Level} & $[\sigma_{\min},\sigma_{\max}]$ & \textbf{Mean $E^{\min}$} & \textbf{Range} \\
+& & & [kW] \\
 \midrule
 M0 (none) & $[0,0]$ & 0 & 0\% \\
 M1 (low) & $[0.10,0.25]$ & 2.8 & 10--25\% \\
@@ -23,18 +23,17 @@ M4 (very high) & $[0.55,0.75]$ & 10.4 & 55--75\% \\
 \bottomrule
 \end{tabular}
 \end{center}
-The mean values assume a uniform draw; the realised means are reported in the results table. Because the same random draw $u_m$ is used for all levels, an EV with a high $u_m$ has a high minimum in every scenario. The strict floor \eqref{eq:strict_floor} is used for all M1--M4 scenarios, and M0 is the original model. Two additional soft-floor runs (M2 and M4 with the original price) quantify the effect of the stricter definition; a third soft-floor RTP run is kept in the saved results as a robustness check.
+The mean values assume a uniform draw; the realised means are reported in the results table. Because the same random draw $u_m$ is used for all levels, an EV with a high $u_m$ has a high minimum in every scenario. The strict floor \eqref{eq:strict_floor} is used for all M1--M4 scenarios, and M0 is the original model. Two additional soft-floor runs (M2 and M4 with the original price) quantify the effect of the stricter definition.
 
-\subsection*{Price scenarios}
-The original price ($\delta_t=0$), the TOU tariff and the RTP-like tariff are described in \Cref{fig:price_profiles}. The original price is run with all five minimum levels. The two dynamic tariffs are run with M0, M2 and M4, which gives the complete price--minimum interaction at the three most informative levels. In total 14 scenarios are solved; only their local solutions are reported here.
+\paragraph{Price scenarios.} The original price ($\delta_t=0$) and the TOU tariff are described in \Cref{fig:price_profiles}. The original price is run with all five minimum levels. The dynamic tariff is run with M0, M2 and M4, which gives the complete price--minimum interaction at the three most informative levels. In total 10 scenarios are solved; only their local solutions are reported here.
 
-\subsection*{Metrics}
-For every local schedule we report:
-\begin{itemize}
-    \item $J_\pi$, the objective under the tariff that the schedule minimises (for the original price $J_\pi=J_0$);
-    \item $J_0$, the same schedule evaluated with the original price, which allows a like-for-like comparison across tariffs;
+\paragraph{Metrics.} For every local schedule we report:
+\begin{itemize}[itemsep = 0pt]
+    \renewcommand{\labelitemi}{-}
+    \item the objective under the tariff that the schedule minimises;
+    \item the same schedule evaluated with the original price, which allows a like-for-like comparison across tariffs;
     \item the peak and standard deviation of the total load $z_t$;
-    \item the discharged energy $\sum_{m,t}\max(-x_{mt},0)$, i.e.\ the amount of energy that V2G sends back to the grid;
-    \item the number of strict-floor violations, $\#\{(m,t):E_{mt}<\phi_{mt}-10^{-4}\}$.
+    \item the discharged energy $\tau\sum_{m,i}\max(-x_{mi},0)$, i.e.\ the amount of energy that V2G sends back to the grid;
+    \item the number of strict-floor violations, $\#\{(m,i):E_{m}^{i}<\phi_{m}^{i}-10^{-4}\}$.
 \end{itemize}
-The baseline M0/original run reproduces the local result of the reproduction: $J_0=240.60$~C\$. This confirms that the extension code does not change the original model when $\delta_t=0$ and $E_m^{\min}=0$.
+The baseline M0/original run reproduces the local result of the reproduction: $240.60$~C\$. This confirms that the extension code does not change the original model when $\delta_t=0$ and $E_m^{\min}=0$.

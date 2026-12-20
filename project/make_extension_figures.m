@@ -25,18 +25,16 @@ f=figure('Theme','light','Units','centimeters','Position',[2 2 15 10]);
 tiledlayout(2,1,'TileSpacing','compact','Padding','compact');
 nexttile; hold on;
 plot(hours,delta_tou,'-o','Color',c_tou,'MarkerFaceColor',c_tou,'LineWidth',1.4);
-plot(hours,delta_rtp,'-s','Color',c_rtp,'MarkerFaceColor',c_rtp,'LineWidth',1.4);
 yline(0,'Color',[0.5 0.5 0.5]);
 grid on; xlim([1 24]); xticks(0:3:24);
 ylabel('\Delta_t [C$/kWh]'); title('(a) price adder','FontWeight','normal');
-legend('TOU','RTP','Location','southeast');
+legend('TOU','Location','southeast');
 nexttile; hold on;
 plot(hours,P.k_0+P.k_1*base,'-','Color',c_orig,'LineWidth',1.6);
 plot(hours,P.k_0+delta_tou+P.k_1*base,'--','Color',c_tou,'LineWidth',1.6);
-plot(hours,P.k_0+delta_rtp+P.k_1*base,'-.','Color',c_rtp,'LineWidth',1.6);
 grid on; xlim([1 24]); xticks(0:3:24);
 xlabel('Time [h]'); ylabel('Price [C$/kWh]'); title('(b) marginal price at the base load','FontWeight','normal');
-legend('Original','TOU','RTP','Location','southeast');
+legend('Original','TOU','Location','southeast');
 save_fig(f,out,'ext_price_profiles');
 
 %% ---------------------------------------------------------------- price: total load

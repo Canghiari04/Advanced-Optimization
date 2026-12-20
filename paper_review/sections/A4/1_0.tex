@@ -1,10 +1,24 @@
-The sensitivity study showed that a uniform change of the electricity price cannot change the schedule. The first extension therefore makes the price genuinely time-dependent: the marginal price is allowed to follow a daily profile that is not tied to the base load. This represents a time-of-use (TOU) or real-time-price (RTP) tariff, in which the same amount of energy can be cheap at night and expensive in the evening.
+Before extending the model, we considered several ways to make it represent the real-world scenario:
 
-The second extension adds a user-side constraint that is missing in the original model. In the paper a V2G vehicle may in principle be discharged down to zero energy, because only $E_{mt}\ge 0$ is imposed. This is not acceptable for a real user, who wants a reserve for the next trip. We therefore introduce a per-vehicle minimum battery level $E_m^{\min}$ and require that a V2G vehicle never discharges below it. A conventional charging-only EV may arrive with less energy than its minimum; it must then charge above the minimum and is never allowed to discharge anyway.
+\begin{itemize}[itemsep = 0pt]
+    \renewcommand{\labelitemi}{-}
+    \item a time-of-use (TOU) electricity price, instead of the price being tied to the base load;
+    \item a minimum battery level that is configurable by the user;
+    \item a transformer or feeder capacity limits on the total load;
+    \item battery degradation costs for V2G discharging;
+    \item local solar (PV) generation that the vehicles can absorb;
+    \item blocked hours in which V2G discharging is not allowed;
+\end{itemize}
+
+We chose the first two because each fixes a clear weakness of the original model found in our analysis, and both can be added as linear changes, so the problem stays a convex optimization problem and can still be solved with CVX/SDPT3.
+
+The sensitivity study showed that a uniform change of the electricity price cannot change the schedule. The first extension therefore makes the price genuinely time-dependent: the marginal price is allowed to follow a daily profile that is not tied to the base load. This represents a time-of-use (TOU) tariff, in which the same amount of energy can be cheap at night and expensive in the evening.
+
+The second extension adds a user-side constraint that is missing in the original model. In the paper a V2G vehicle may in principle be discharged down to zero energy, because only $E_{m}^{i}\ge 0$ is imposed. This is not acceptable for a real user, who wants a reserve for the next trip. We therefore introduce a per-vehicle minimum battery level $E_m^{\min}$ and require that a V2G vehicle never discharges below it.
 
 Both changes are \emph{linear} modifications of the original convex quadratic program:
-\begin{itemize}
+\begin{itemize}[itemsep = 0pt]
+    \renewcommand{\labelitemi}{-}
     \item the time-varying price only changes the linear coefficient of $z_t$ in the objective;
     \item the minimum level only changes the right-hand side of the lower energy bound.
 \end{itemize}
-The extended problem therefore remains a convex QP and can still be solved with CVX/SDPT3. This is important: the extensions add realism without making the model intractable.

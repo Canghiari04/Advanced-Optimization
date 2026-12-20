@@ -1,14 +1,15 @@
 \begin{table}[htbp]
-\centering
-\footnotesize
-\begin{tabular}{lcccc}
-\toprule
-\textbf{Price} & \textbf{$J_\pi$ [C\$]} & \textbf{$J_0$ [C\$]} & \textbf{Peak [kW]} & \textbf{Discharged [kWh]} \\
-\midrule
-Original & 240.60 & 240.60 & 1540.8 & 867.4 \\
-TOU & 149.48 & 253.72 & 1645.4 & 1132.3 \\
-RTP & 138.85 & 305.96 & 1937.0 & 1678.8 \\
-\bottomrule
-\end{tabular}
-\caption{Local-scheme results for the three price cases without a minimum level. $J_\pi$ is the objective under the tariff that is minimised; $J_0$ is the same schedule evaluated with the original price.}\label{tab:price_local}
+    \centering
+    \footnotesize
+        \begin{tabular}{lcccc}
+            \toprule
+			\textbf{Price} & \textbf{Optimized cost} & \textbf{Original cost} & \textbf{Peak} & \textbf{Discharged} \\
+			& [C\$] & [C\$] & [kW] & [kWh] \\
+            \midrule
+            Original & 240.60 & 240.60 & 1540.8 & 867.4 \\
+            TOU & 149.48 & 253.72 & 1645.4 & 1132.3 \\
+            \bottomrule
+        \end{tabular}
+    \caption{Local-scheme results for the two price cases without a minimum level. $J_\pi$ is the objective under the tariff that is minimised; $J_0$ is the same schedule evaluated with the original price.}
+	\label{tab:price_local}
 \end{table}
