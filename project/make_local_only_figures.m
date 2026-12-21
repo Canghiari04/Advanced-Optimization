@@ -1,6 +1,3 @@
-% MAKE_LOCAL_ONLY_FIGURES  Local-only versions of the cost/peak figures.
-% Reads reproduce/extension_results.mat and writes paper_review/figures/local_*.pdf
-
 root = fileparts(fileparts(mfilename('fullpath')));
 out  = fullfile(root,'paper_review','figures');
 load(fullfile(root,'reproduce','extension_results.mat'));
@@ -10,7 +7,7 @@ base = L_b_mic(:);
 c_base=[0.80 0.50 0.10];
 c_loc =[0 0.30 0.85];
 
-%% price costs: local only (Original and TOU; RTP omitted from the figure)
+%% price: costs (original and TOU, RTP left out)
 s0=find_scen(R,'Original price','M0 (none)','strict');
 s1=find_scen(R,'TOU tariff','M0 (none)','strict');
 names={'Original','TOU'};
@@ -30,7 +27,7 @@ b=bar(1:2,J0,0.55); b.FaceColor=c_loc; grid on; xticks(1:2); xticklabels(names);
 ylabel('Cost under original price [C$]'); title('(b) same schedules, original price','FontWeight','normal');
 save_fig(f,out,'local_price_costs');
 
-%% price: local total load and local EV charging load (Original and TOU only)
+%% price: total load and EV load (original and TOU)
 f=figure('Theme','light','Units','centimeters','Position',[2 2 15 11]);
 tiledlayout(2,1,'TileSpacing','compact','Padding','compact');
 nexttile; hold on;
@@ -49,7 +46,7 @@ xlabel('Time [h]'); ylabel('EV charging load [kW]'); title('(b) EV charging load
 legend('Original','TOU','Location','southeast');
 save_fig(f,out,'local_price_loads');
 
-%% minimum level: local cost and peak
+%% minimum level: cost and peak
 mins={'M0 (none)','M1 (low)','M2 (medium)','M3 (high)','M4 (very high)'};
 mean_min=zeros(1,5); C=zeros(1,5); Pk=zeros(1,5); D=zeros(1,5);
 for i=1:5
@@ -71,14 +68,14 @@ grid on; xlabel('Mean E^{min} [kWh]'); ylabel('Peak load [kW]'); title('(b) peak
 legend('Local','Base load','Location','northwest');
 save_fig(f,out,'local_min_cost_peak');
 
-%% minimum level: local discharged energy
+%% minimum level: discharged energy
 f=figure('Theme','light','Units','centimeters','Position',[2 2 15 6]);
 hold on;
 plot(mean_min,D,'--s','Color',c_loc,'MarkerFaceColor',c_loc,'LineWidth',1.6);
 grid on; xlabel('Mean E^{min} [kWh]'); ylabel('Discharged energy [kWh]');
 save_fig(f,out,'local_min_discharged');
 
-%% combined: local, TOU tariff with and without the very high minimum
+%% combined: TOU with and without the very high minimum
 sT4=find_scen(R,'TOU tariff','M4 (very high)','strict');
 f=figure('Theme','light','Units','centimeters','Position',[2 2 15 8]);
 hold on;

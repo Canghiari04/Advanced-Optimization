@@ -1,7 +1,3 @@
-% MAKE_EXTENSION_FIGURES  Figures and tables for the A3/A4/A5 report.
-% Reads reproduce/extension_results.mat (written by run_extensions.m) and
-% stores vector PDFs in paper_review/figures/.
-
 root = fileparts(fileparts(mfilename('fullpath')));
 out  = fullfile(root,'paper_review','figures');
 if ~exist(out,'dir'), mkdir(out); end
@@ -11,7 +7,7 @@ hours = 1:P.num_slot;
 E0 = EV_info(:,3);
 base = L_b_mic(:);
 
-% consistent colours
+% same colours everywhere
 c_base=[0.80 0.50 0.10];
 c_orig=[0 0 0];
 c_tou =[0 0.30 0.85];
@@ -20,7 +16,7 @@ c_loc =[0 0.30 0.85];
 c_eq  =[0.20 0.65 0.20];
 c_soft=[0.55 0.20 0.65];
 
-%% ---------------------------------------------------------------- price profiles
+%% price profiles
 f=figure('Theme','light','Units','centimeters','Position',[2 2 15 10]);
 tiledlayout(2,1,'TileSpacing','compact','Padding','compact');
 nexttile; hold on;
@@ -37,7 +33,7 @@ xlabel('Time [h]'); ylabel('Price [C$/kWh]'); title('(b) marginal price at the b
 legend('Original','TOU','Location','southeast');
 save_fig(f,out,'ext_price_profiles');
 
-%% ---------------------------------------------------------------- price: total load
+%% price: total load
 s0=find_scen(R,'Original price','M0 (none)','strict');
 s1=find_scen(R,'TOU tariff','M0 (none)','strict');
 s2=find_scen(R,'RTP tariff','M0 (none)','strict');
@@ -61,7 +57,7 @@ xlabel('Time [h]'); ylabel('EV charging load [kW]'); title('(b) EV charging load
 legend('Original','TOU','RTP','Location','southeast');
 save_fig(f,out,'ext_price_loads');
 
-%% ---------------------------------------------------------------- price: costs
+%% price: costs
 names={'Original','TOU','RTP'};
 Jpi=zeros(3,3); J0=zeros(3,3); peak=zeros(3,3);
 slist={s0,s1,s2};
@@ -83,7 +79,7 @@ ylabel('Cost under original price [C$]'); title('(b) same schedules, original pr
 legend('Global','Local','Equal','Location','northwest');
 save_fig(f,out,'ext_price_costs');
 
-%% ---------------------------------------------------------------- min level: cost and peak
+%% min level: cost and peak
 mins={'M0 (none)','M1 (low)','M2 (medium)','M3 (high)','M4 (very high)'};
 mean_min=zeros(1,5); Cg=zeros(1,5); Cl=zeros(1,5); Ce=zeros(1,5);
 Pg=zeros(1,5); Pl=zeros(1,5); Pe=zeros(1,5); Dg=zeros(1,5); Dl=zeros(1,5);
@@ -112,7 +108,7 @@ legend('Global','Local','Equal','Base load','Location','northwest');
 save_fig(f,out,'ext_min_cost_peak');
 
 
-%% ---------------------------------------------------------------- min level: discharged energy
+%% min level: discharged energy
 f=figure('Theme','light','Units','centimeters','Position',[2 2 15 6]);
 hold on;
 plot(mean_min,Dg,'-o','Color',c_orig,'MarkerFaceColor',c_orig,'LineWidth',1.5);
@@ -121,7 +117,7 @@ grid on; xlabel('Mean E^{min} [kWh]'); ylabel('Discharged energy [kWh]');
 legend('Global','Local','Location','northeast');
 save_fig(f,out,'ext_min_discharged');
 
-%% ---------------------------------------------------------------- min level: load profiles
+%% min level: load profiles
 s0=find_scen(R,'Original price','M0 (none)','strict');
 s2=find_scen(R,'Original price','M2 (medium)','strict');
 s4=find_scen(R,'Original price','M4 (very high)','strict');
@@ -136,8 +132,8 @@ xlabel('Time [h]'); ylabel('Total load [kW]');
 legend('Base load','E^{min}=0','E^{min} medium','E^{min} very high','Location','southeast');
 save_fig(f,out,'ext_min_profiles');
 
-%% ---------------------------------------------------------------- min level: example EV
-% choose the EV whose original trajectory violates the high minimum most
+%% min level: example EV
+% pick the EV that goes furthest below the high minimum without a floor
 sM4=find_scen(R,'Original price','M4 (very high)','strict');
 Emin4=R(sM4).E_min;
 origE=R(s0).global.Energy_variation(:,2:end);
@@ -164,7 +160,7 @@ xlabel('Time [h]'); ylabel('Charging power [kW]'); title('(b) charging/dischargi
 legend('Original','Minimum level','Location','northeast');
 save_fig(f,out,'ext_min_example_ev');
 
-%% ---------------------------------------------------------------- arrival vs minimum
+%% arrival vs minimum
 f=figure('Theme','light','Units','centimeters','Position',[2 2 15 6]);
 hold on;
 scatter(E0,Emin4,18,c_rtp,'filled');
@@ -174,7 +170,7 @@ xlabel('Arrival energy E_0 [kWh]'); ylabel('Minimum E^{min} [kWh]');
 legend(sprintf('EVs (%.0f%% below minimum)',100*mean(E0<Emin4)),'E^{min}=E_0','Location','southeast');
 save_fig(f,out,'ext_min_arrivals');
 
-%% ---------------------------------------------------------------- soft vs strict
+%% soft vs strict
 sS2=find_scen(R,'Original price','M2 (medium)','soft');
 sS4=find_scen(R,'Original price','M4 (very high)','soft');
 f=figure('Theme','light','Units','centimeters','Position',[2 2 15 11]);
@@ -195,7 +191,7 @@ xlabel('Time [h]'); ylabel('Total load [kW]'); title('(b) very high minimum','Fo
 legend('Base load','Strict','Soft','Location','southeast');
 save_fig(f,out,'ext_min_soft_strict');
 
-%% ---------------------------------------------------------------- combined
+%% combined
 sR4=find_scen(R,'RTP tariff','M4 (very high)','strict');
 f=figure('Theme','light','Units','centimeters','Position',[2 2 15 8]);
 hold on;
@@ -208,7 +204,7 @@ xlabel('Time [h]'); ylabel('Total load [kW]');
 legend('Base load','Original','Minimum level only','Price + minimum','Location','southeast');
 save_fig(f,out,'ext_combined');
 
-%% ---------------------------------------------------------------- A3 price scaling
+%% price scaling (A3)
 alpha=[0.5 0.75 1 1.25 1.5 2];
 base_cost=[237.2558 240.6024 261.8818];  % global, local, equal
 f=figure('Theme','light','Units','centimeters','Position',[2 2 15 6]);

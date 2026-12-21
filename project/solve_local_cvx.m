@@ -1,16 +1,9 @@
 function res = solve_local_cvx(EV_info, F, L_b_mic, P_L_b_mic, P, pi_all, floor_mode, E_min)
-%SOLVE_LOCAL_CVX  Sliding-window locally optimal scheme (paper Sec. V).
-%
-%   Same grouping, sliding window and update rules as G_Main_cvx.m.  The
-%   extension enters through pi_all (time-varying price) and through
-%   floor_mode/E_min (minimum battery level, stored in column 9 of EV_Matrix).
-
 num_EV   = P.num_EV;
 num_slot = P.num_slot;
 
-% EV_Matrix columns:
-% 1 id, 2 arrival energy E0, 3 current energy, 4 arrival slot, 5 departure
-% slot, 6 status, 7 CHG/V2G, 8 group, 9 minimum battery level
+% columns: id, arrival energy, current energy, arrival, departure,
+% status, CHG/V2G, group, minimum level
 EV_Matrix = zeros(num_EV,9);
 EV_Matrix(:,1) = 1:num_EV;
 EV_Matrix(:,2) = EV_info(:,3);
@@ -26,7 +19,7 @@ for i = 1:num_EV
 end
 EV_Matrix(:,9) = E_min;
 
-% ---- random grouping (same seed as G_Main_cvx.m) -------------------------
+% random groups, same seed as G_Main_cvx.m
 group_size = 100;
 group_num  = ceil(num_EV/group_size);
 rng(1);

@@ -1,9 +1,4 @@
 function floor_E = floor_matrix(EV_info, E_min, P, floor_mode)
-%FLOOR_MATRIX  Lower energy bound for every EV and interval.
-%   floor_E(j,t) is the minimum energy [kWh] that EV j must have at the end
-%   of interval t.  'none' is the original model, 'soft' the arrival-level
-%   floor and 'strict' the time-dependent charge-up floor.
-
 num_EV   = P.num_EV;
 num_slot = P.num_slot;
 E0 = EV_info(:,3);

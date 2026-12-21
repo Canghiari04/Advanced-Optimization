@@ -1,20 +1,16 @@
-% Report figures for the reproduction (A2).
-% Loads the workspace saved after running G_Main_cvx.m (reproduce/results.mat)
-% and writes PDF files to paper_review/figures/.
-
 root=fileparts(fileparts(mfilename('fullpath')));
 R=load(fullfile(root,'reproduce','results.mat'));
 out=fullfile(root,'paper_review','figures');
 if ~exist(out,'dir'), mkdir(out); end
 
-% one style per scheme, used on every figure (close to the paper)
+% one style per scheme, close to the paper
 c_base=[0.80 0.50 0.10];
 c_glb=[0 0 0];
 c_loc=[0 0.30 0.85];
 c_eq=[0.20 0.65 0.20];
 hours=1:R.num_slot;
 
-% --- Fig. 4 equivalent: real vs forecasted base load
+% like Fig. 4: real vs forecasted base load
 f=figure('Theme','light','Units','centimeters','Position',[2 2 14 6]);
 plot(hours,R.L_b_mic,'-','Color','k','LineWidth',1.5); hold on;
 plot(hours,R.P_L_b_mic,'--','Color',c_loc,'LineWidth',1.5);
@@ -23,7 +19,7 @@ xlabel('Time [h]'); ylabel('Load [kW]');
 legend('Real base load','Forecasted base load','Location','southeast');
 save_fig(f,out,'base_load');
 
-% --- Fig. 5 equivalent: (a) charging load, (b) total load
+% like Fig. 5: charging load and total load
 f=figure('Theme','light','Units','centimeters','Position',[2 2 14 12]);
 tiledlayout(2,1,'TileSpacing','compact','Padding','compact');
 nexttile;
@@ -44,7 +40,7 @@ xlabel('Time [h]'); ylabel('Total load [kW]'); title('(b)','FontWeight','normal'
 legend('Base load','Globally optimal','Locally optimal','Equal allocation','Location','southeast');
 save_fig(f,out,'load_profiles');
 
-% --- Fig. 6 equivalent: (a) energy and (b) charging power of EV 19
+% like Fig. 6: energy and charging power of EV 19
 ev=19;
 f=figure('Theme','light','Units','centimeters','Position',[2 2 14 12]);
 tiledlayout(2,1,'TileSpacing','compact','Padding','compact');

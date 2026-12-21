@@ -1,9 +1,4 @@
 function m = evaluate_schedule(sched, L_b, F, P, pi_all, E_min, floor_mode, EV_info)
-%EVALUATE_SCHEDULE  Cost, peak, discharged energy and minimum-level check.
-%   J0  is the objective with the original price (k0 + k1 z).
-%   Jpi is the objective with the time-varying price (pi_t + k1 z).
-%   Both are the *additional* cost caused by the EVs, as in the paper.
-
 z = sched.z(:);
 x = sched.x_Matrix;
 E0 = EV_info(:,3);

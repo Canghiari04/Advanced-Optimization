@@ -1,6 +1,3 @@
-% MAKE_LOCAL_ONLY_TABLES  LaTeX tables with local-scheme results only.
-% Writes paper_review/tables/local_only/*.tex
-
 root=fileparts(fileparts(mfilename('fullpath')));
 out=fullfile(root,'paper_review','tables','local_only');
 if ~exist(out,'dir'), mkdir(out); end

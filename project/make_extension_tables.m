@@ -1,12 +1,9 @@
-% MAKE_EXTENSION_TABLES  LaTeX tables for the A3/A4/A5 report.
-% Reads reproduce/extension_results.mat and writes paper_review/tables/*.tex
-
 root=fileparts(fileparts(mfilename('fullpath')));
 out=fullfile(root,'paper_review','tables');
 if ~exist(out,'dir'), mkdir(out); end
 load(fullfile(root,'reproduce','extension_results.mat'));
 
-% ---------------------------------------------------------------- price results (M0)
+% price (no minimum level)
 fid=fopen(fullfile(out,'price_results.tex'),'w');
 fprintf(fid,'\\begin{table}[htbp]\n\\centering\n\\footnotesize\n');
 fprintf(fid,'\\begin{tabular}{llcccc}\n\\toprule\n');
@@ -25,7 +22,7 @@ fprintf(fid,'\\bottomrule\n\\end{tabular}\n');
 fprintf(fid,'\\caption{Price extension without a minimum battery level. $J_\\pi$ is the objective under the tariff that is minimised; $J_0$ is the same schedule evaluated with the original price.}\\label{tab:price_results}\n');
 fprintf(fid,'\\end{table}\n'); fclose(fid);
 
-% ---------------------------------------------------------------- minimum level results
+% minimum level
 fid=fopen(fullfile(out,'min_results.tex'),'w');
 fprintf(fid,'\\begin{table}[htbp]\n\\centering\n\\footnotesize\n\\setlength{\\tabcolsep}{4pt}\n');
 fprintf(fid,'\\begin{tabular}{lcccccccc}\n\\toprule\n');
@@ -43,7 +40,7 @@ fprintf(fid,'\\bottomrule\n\\end{tabular}\n');
 fprintf(fid,'\\caption{Minimum battery level with the original price. ``Below min.'' is the number of EVs arriving with $E^0_m<E^{\\min}_m$; ``Equal viol.'' is the number of EV-interval pairs in which the equal-allocation heuristic violates the strict floor.}\\label{tab:min_results}\n');
 fprintf(fid,'\\end{table}\n'); fclose(fid);
 
-% ---------------------------------------------------------------- combined results
+% combined
 fid=fopen(fullfile(out,'combined_results.tex'),'w');
 fprintf(fid,'\\begin{table}[htbp]\n\\centering\n\\footnotesize\n');
 fprintf(fid,'\\begin{tabular}{llcccccc}\n\\toprule\n');
@@ -63,7 +60,7 @@ fprintf(fid,'\\bottomrule\n\\end{tabular}\n');
 fprintf(fid,'\\caption{Combined price and minimum-level scenarios.}\\label{tab:combined_results}\n');
 fprintf(fid,'\\end{table}\n'); fclose(fid);
 
-% ---------------------------------------------------------------- soft vs strict
+% soft vs strict
 fid=fopen(fullfile(out,'soft_strict_results.tex'),'w');
 fprintf(fid,'\\begin{table}[htbp]\n\\centering\n\\footnotesize\n');
 fprintf(fid,'\\begin{tabular}{llcccccc}\n\\toprule\n');
@@ -82,7 +79,7 @@ fprintf(fid,'\\bottomrule\n\\end{tabular}\n');
 fprintf(fid,'\\caption{Soft arrival-level floor versus strict time-dependent floor.}\\label{tab:soft_strict}\n');
 fprintf(fid,'\\end{table}\n'); fclose(fid);
 
-% ---------------------------------------------------------------- price scaling
+% price scaling
 fid=fopen(fullfile(out,'price_scale.tex'),'w');
 fprintf(fid,'\\begin{table}[htbp]\n\\centering\n\\footnotesize\n');
 fprintf(fid,'\\begin{tabular}{lccc}\n\\toprule\n\\textbf{Price factor $\\alpha$} & \\textbf{Global [C\\$]} & \\textbf{Local [C\\$]} & \\textbf{Equal [C\\$]} \\\\\n\\midrule\n');

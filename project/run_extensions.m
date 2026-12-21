@@ -1,17 +1,3 @@
-% RUN_EXTENSIONS  Solve the original model and the two extensions.
-%
-%   Time-varying electricity price:
-%       pi_t = k_0 + delta_t        (delta_t = 0 reproduces the paper)
-%   Minimum battery level:
-%       soft   E_t >= min(E_min, E_arrival)
-%       strict E_t >= min(E_min, E_arrival + Pmax*(t-arrival))
-%
-%   Run from the repository root:
-%       addpath('project'); run_extensions
-%
-%   The results are written to reproduce/extension_results.mat and are used
-%   by make_extension_figures.m and by the report.
-
 close all; clc;
 
 root = pwd;
@@ -19,7 +5,7 @@ D = case_data();
 L_b_mic   = D.L_b_mic;
 P_L_b_mic = D.P_L_b_mic;
 
-% ---------------- parameters (defaults of G_Main_cvx.m) -------------------
+% parameters, same as in G_Main_cvx.m
 P.k_0 = 0.0001;
 P.k_1 = 0.00012;
 P.beta = 0;
@@ -43,8 +29,8 @@ for i = 1:P.num_EV
     F(i,EV_info(i,1):EV_info(i,2)) = 1;
 end
 
-% ---------------- minimum battery levels ----------------------------------
-% One fixed random draw, so the scenarios are nested and comparable.
+% minimum battery levels
+% one random draw for all scenarios so they can be compared
 rng(2);
 u_min = rand(P.num_EV,1);
 min_cases = {
@@ -55,10 +41,9 @@ min_cases = {
     'M4 (very high)', [0.55 0.75]
 };
 
-% ---------------- time-varying prices -------------------------------------
-% delta_t is an adder in C$/kWh on top of the original marginal price
-% k0 + k1*z.  Every profile has zero mean, so the average price is the same
-% as in the original model; only its shape over the day changes.
+% time-varying prices
+% delta_t is added to the original price k0 + k1*z. Every profile has zero
+% mean, so only the shape of the price over the day changes
 delta_orig = zeros(P.num_slot,1);
 
 delta_tou = zeros(P.num_slot,1);
@@ -77,10 +62,8 @@ price_cases = {
     'RTP tariff',     delta_rtp
 };
 
-% ---------------- scenario list -------------------------------------------
-% Full sweep over the minimum level for the original price; the two dynamic
-% tariffs are run at none/medium/very high to keep the full factorial small.
-% Two soft-floor reference runs show the difference to the strict floor.
+% scenarios: all minimum levels for the original price, only none/medium/
+% very high for TOU and RTP, plus three soft-floor runs to compare with strict
 scen = {};
 for ip = 1:size(price_cases,1)
     for im = 1:size(min_cases,1)
@@ -93,7 +76,7 @@ scen{end+1} = struct('price',1,'min',3,'floor','soft');
 scen{end+1} = struct('price',1,'min',5,'floor','soft');
 scen{end+1} = struct('price',3,'min',3,'floor','soft');
 
-% ---------------- solve ---------------------------------------------------
+% solve
 R = struct([]);
 fprintf('Running %d scenarios...\n',numel(scen));
 for s = 1:numel(scen)
@@ -145,7 +128,7 @@ for s = 1:numel(scen)
 end
 fprintf('\nAll scenarios finished.\n');
 
-% ---------------- summary table ------------------------------------------
+% summary table
 fid = fopen(fullfile(root,'reproduce','extension_summary.csv'),'w');
 fprintf(fid,'scenario,price,min_level,floor,global_J0,global_Jpi,local_J0,local_Jpi,equal_J0,equal_Jpi,global_peak,local_peak,equal_peak,global_discharged,local_discharged,mean_E_min,below_min,viol_global,viol_local,viol_equal\n');
 for s = 1:numel(R)
