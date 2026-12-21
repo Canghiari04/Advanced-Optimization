@@ -334,3 +334,5 @@ TSWLatexianTemp*
 /utilities/
 reproduce/*.png
 /open_code_changes/
+# Report build output
+paper_review/main.pdf
