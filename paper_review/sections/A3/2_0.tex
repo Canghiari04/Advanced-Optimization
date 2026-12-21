@@ -1,4 +1,4 @@
-We varied the \textbf{maximum charging power} $P^{\max}$, i.e.\ the charger size, and kept all other parameters at their default values. We used 3.7, 7.4, 11 and 22~kW, which are common home and public chargers, the paper's value of 5~kW, and 3~kW, which is close to the smallest value for which every EV can still be fully charged (2.86~kW).
+We varied the \textbf{maximum charging power} $P^{\max}$, i.e.\ the charger size, and kept all other parameters at their default values. We used 3.7, 11 and 22~kW, which are common Danish home and public charger sizes \cite{ziras2024charging}, 7.4~kW as an intermediate value between them, the paper's value of 5~kW, and 3~kW, which is close to the smallest value for which every EV can still be fully charged (2.86~kW).
 
 For each value we changed \texttt{P\_max} in \texttt{G\_Main\_cvx.m}, ran the code and wrote down the total cost and the peak load. In the model, $P^{\max}$ only appears in the bounds $-P^{\max} \le x_{i,j} \le P^{\max}$ on the charging rates.
 
@@ -29,8 +29,9 @@ For each value we changed \texttt{P\_max} in \texttt{G\_Main\_cvx.m}, ran the co
     \footnotesize
     \begin{tabular}{lcccccc}
         \toprule
-        & \multicolumn{3}{c}{\textbf{Total cost [C\$]}} & \multicolumn{3}{c}{\textbf{Peak load [kW]}} \\
+        & \multicolumn{3}{c}{\textbf{Total cost}} & \multicolumn{3}{c}{\textbf{Peak load}} \\
         \textbf{Scenario} & Global & Local & Equal & Global & Local & Equal \\
+        & [C\$] & [C\$] & [C\$] & [kW] & [kW] & [kW] \\
         \midrule
         Default ($P^{\max} = 5$~kW) & 237.26 & 240.60 & 261.88 & 1470 & 1541 & 1595 \\
         \midrule

@@ -1,0 +1,23 @@
+\begin{table}[htbp]
+    \centering
+    \footnotesize
+        \begin{tabular}{llcccc}
+            \toprule
+            \textbf{Price} & \textbf{Scheme} & \textbf{Optimized cost} & \textbf{Original cost} & \textbf{Peak} & \textbf{Discharged} \\
+            & & [C\$] & [C\$] & [kW] & [kWh] \\
+            \midrule
+            Original & Global & 237.26 & 237.26 & 1469.8 & 644.5 \\
+                     & Local  & 240.60 & 240.60 & 1540.8 & 867.4 \\
+                     & Equal  & 261.88 & 261.88 & 1595.3 & 287.5 \\
+            \midrule
+            TOU      & Global & 147.28 & 251.51 & 1644.3 & 995.9 \\
+                     & Local  & 149.48 & 253.72 & 1645.4 & 1132.3 \\
+                     & Equal  & 260.24 & 262.08 & 1616.8 & 281.4 \\
+            \midrule
+            RTP      & Global & 130.42 & 273.07 & 1748.5 & 1287.7 \\
+                     & Local  & 138.85 & 305.96 & 1937.0 & 1678.8 \\
+                     & Equal  & 256.10 & 268.32 & 1618.0 & 286.7 \\
+            \bottomrule
+        \end{tabular}
+    \caption{Price extension without a minimum battery level. Optimized cost is the objective under the tariff that is minimised; original cost is the same schedule evaluated with the original price.}\label{tab:price_results}
+\end{table}

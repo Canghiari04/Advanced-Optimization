@@ -6,18 +6,12 @@ The minimum-level extension shows that the user constraint can be added without 
 \begin{itemize}[itemsep = 0pt]
     \renewcommand{\labelitemi}{-}
     \item Only one day, one load forecast and one set of EVs are simulated, so the results apply to this scenario only.
-    \item Battery degradation is not included ($\beta=0$), as in the original code. Including it would make V2G less attractive. Without it, the schedule of each EV is not unique: the cost and total load are fixed, but the discharged energy is just one of several optimal solutions.
+    \item Battery degradation is not included ($\beta=0$), as in the original code. Including it would make V2G less attractive: a Danish V2G fleet lost about 18\% of its usable battery capacity (from 23 to 18.9~kWh) over five years of frequency regulation \cite{thingvad2021degradation}. Without it, the schedule of each EV is not unique: the cost and total load are fixed, but the discharged energy is just one of several optimal solutions.
     \item There is no limit on the grid capacity. A real system would need a constraint $z_t\le Z^{\max}$, and the minimum level could then make some cases infeasible.
     \item The strict floor assumes that each EV can charge at full power from arrival. If it cannot, the floor must be relaxed.
 \end{itemize}
 
 \newpage
-
-\paragraph{Further work.}
-
-Natural next steps are: (i) add a feeder limit and study the feasibility map in the $(Z^{\max},E^{\min})$ plane; (ii) use historical day-ahead prices and a stochastic or robust version of the price; (iii) include a battery-degradation cost and a user utility for the reserve level; (iv) allow a mix of charging-only and V2G EVs and study fairness between users; (v) coordinate the two groups or use a central controller; and (vi) update the price forecast inside the sliding window, so that the local controller reacts to the actual tariff of the next hours rather than to a fixed daily profile.
-
-Overall, the two extensions are simple, linear modifications of the original convex QP. For the local scheme they add a realistic tariff and a realistic user constraint, preserve tractability, and produce schedules that are meaningfully different from the original local model. The final PDF, the MATLAB code and the generated figures and tables are included in the repository.
 
 \paragraph{Further work.} Of the multiple extensions considered at the start of the project, only the time-of-use tariff and the user minimum were implemented. Future work could address the following points:
 \begin{itemize}[itemsep = 0pt]

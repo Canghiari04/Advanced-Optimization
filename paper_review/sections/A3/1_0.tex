@@ -1,8 +1,8 @@
 Sensitivity analysis in general deals with the question of how changes in input data
-of a model affect its output data. We chose to investigate the optimization problem behavior
+of a model affect its output data \cite{schulte2023sensitivity}. We chose to investigate the optimization problem behavior
 changing the values of two specific variables:
 \begin{itemize}
     \renewcommand{\labelitemi}{-}
-    \item Maximum Charging Power ($P^{max}$), because charger size is a real design choice: common chargers range from $3.7$ to $22\text{kW}$, while the paper only uses $5\text{kW}$.
+    \item Maximum Charging Power ($P^{max}$), because charger size is a real design choice: Danish residential chargers typically draw $3.7\text{kW}$ (single-phase) or $11\text{kW}$ (three-phase), and AC chargers are available up to $22\text{kW}$ \cite{ziras2024charging}, while the paper only uses $5\text{kW}$.
     \item Electricity Prices ($z_{j}$), because the whole optimization problem relies on it. The paper introduced electricity prices as fixed values, while in a real-world scenario prices are subject to fluctuations.
 \end{itemize}

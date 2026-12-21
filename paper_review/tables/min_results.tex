@@ -1,0 +1,19 @@
+\begin{table}[htbp]
+    \centering
+    \footnotesize
+    \setlength{\tabcolsep}{4pt}
+        \begin{tabular}{lcccccccc}
+            \toprule
+            \textbf{Scenario} & \textbf{Mean $E^{\min}$} & \textbf{Below} & \multicolumn{3}{c}{\textbf{Cost}} & \multicolumn{2}{c}{\textbf{Peak}} & \textbf{Equal} \\
+            & & \textbf{min.} & Global & Local & Equal & Global & Local & \textbf{viol.} \\
+            & [kWh] & & [C\$] & [C\$] & [C\$] & [kW] & [kW] & \\
+            \midrule
+            M0 (none)      & 0.00  & 0   & 237.26 & 240.60 & 261.88 & 1469.8 & 1540.8 & 0 \\
+            M1 (low)       & 2.72  & 42  & 237.26 & 240.31 & 261.88 & 1469.8 & 1540.8 & 36 \\
+            M2 (medium)    & 5.50  & 89  & 237.45 & 239.32 & 261.88 & 1478.8 & 1543.5 & 128 \\
+            M3 (high)      & 7.90  & 129 & 238.95 & 240.09 & 261.88 & 1496.7 & 1547.9 & 268 \\
+            M4 (very high) & 10.30 & 173 & 242.08 & 242.66 & 261.88 & 1514.7 & 1552.1 & 514 \\
+            \bottomrule
+        \end{tabular}
+    \caption{Minimum battery level with the original price. ``Below min.'' is the number of EVs arriving with $E^0_m<E^{\min}_m$; ``Equal viol.'' is the number of EV-interval pairs in which the equal-allocation heuristic violates the strict floor.}\label{tab:min_results}
+\end{table}

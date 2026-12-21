@@ -1,0 +1,20 @@
+\begin{table}[htbp]
+    \centering
+    \footnotesize
+        \begin{tabular}{llcccccc}
+            \toprule
+            \textbf{Price} & \textbf{Minimum} & \multicolumn{2}{c}{\textbf{Global cost}} & \multicolumn{2}{c}{\textbf{Local cost}} & \multicolumn{2}{c}{\textbf{Peak}} \\
+            & & Optimized & Original & Optimized & Original & Global & Local \\
+            & & [C\$] & [C\$] & [C\$] & [C\$] & [kW] & [kW] \\
+            \midrule
+            TOU & M0 (none)      & 147.28 & 251.51 & 149.48 & 253.72 & 1644.3 & 1645.4 \\
+            TOU & M2 (medium)    & 167.02 & 244.96 & 168.39 & 246.33 & 1612.9 & 1645.4 \\
+            TOU & M4 (very high) & 203.99 & 245.87 & 204.81 & 246.69 & 1612.9 & 1645.4 \\
+            \midrule
+            RTP & M0 (none)      & 130.42 & 273.07 & 138.85 & 305.96 & 1748.5 & 1937.0 \\
+            RTP & M2 (medium)    & 150.10 & 264.40 & 157.62 & 297.08 & 1748.5 & 1937.0 \\
+            RTP & M4 (very high) & 186.27 & 263.24 & 188.97 & 276.80 & 1748.5 & 1902.9 \\
+            \bottomrule
+        \end{tabular}
+    \caption{Combined price and minimum-level scenarios.}\label{tab:combined_results}
+\end{table}
