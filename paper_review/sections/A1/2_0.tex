@@ -1,7 +1,4 @@
-To minimize the total cost, the paper proposes two different scheme: globally optimal scheduling scheme which minimizes the total cost assuming perfect knowledge
-about EVs arrivals and departures and locally optimal scheduling scheme which minimizes  the total cost over a sliding window. We chose to investigate the local 
-optimization  problem cause the global one is not feasible: it relies on perfect future information and on a single central controller, which is not viable. 
-Therefore, the decision variables related to the local problem are:
+To minimize the total cost, the paper proposes two different scheme: globally optimal scheduling scheme which minimizes the total cost assuming perfect knowledge about EVs arrivals and departures and locally optimal scheduling scheme which minimizes  the total cost over a sliding window. We chose to investigate the local  optimization  problem cause the global one is not feasible: it relies on perfect future information and on a single central controller, which is not viable.  The decision variables related to the local problem are:
 \begin{enumerate}
     \item $$x_{mi}$$ with $\forall m \in \mathbf{M}$, $\forall i \in \mathbf{N}$, where:
     \begin{itemize}
@@ -26,7 +23,7 @@ Therefore, the decision variables related to the local problem are:
         \renewcommand{\labelitemi}{-}
         \item $L_{j}^{bF} \rightarrow$ forecasted base load in interval $j$ which represents the load of all electricity 
         consumption in interval $j$ without considering EV charging and discharging activities.
-        \item $H(k)^{(i)} \rightarrow$ set of ongoing EVs at the beginning of interval $i$ in group $k$.
+        \item $H_{k}^{(i)} \rightarrow$ set of ongoing EVs at the beginning of interval $i$ in group $k$.
         \item $x_{mj} \rightarrow$ charging and discharging activities of vehicle $m$ in interval $j$.
         \item $f_{mj} \rightarrow$ even function used to determine if EV $m$ is charging or not in interval $j$
         which falls in the sliding window $W_{k}^{(i)}$.

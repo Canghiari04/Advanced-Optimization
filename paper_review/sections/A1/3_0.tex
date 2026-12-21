@@ -4,7 +4,7 @@ following constraints:
     \renewcommand{\labelitemi}{-}
     \item The total load in each interval of the window equals the forecasted base load plus the charging load of the outgoing EVs. It links $z_{j}$ to the charging power $x_{mj}$. 
     \begin{equation}
-        z_{j} = L_{j}^{bF} + \sum_{m \in H(k)^{(i)}} x_{mj} f_{mj}^{(i)}\text{, } j \in W_{k}^{(i)}
+        z_{j} = L_{j}^{bF} + \sum_{m \in H_{k}^{(i)}} x_{mj} f_{mj}^{(i)}\text{, } j \in W_{k}^{(i)}
         \tag{b}\label{eq:local_b}
     \end{equation}
     \item At the end of every interval of the current window, the energy of each EV must stay between 0 and its battery capacity. The energy is the initial energy at the beginning of the interval $i$ plus the energy charged or discharged in the previous intervals of the window. 

@@ -1,4 +1,4 @@
-All 49 problems (1 global and $2 \times 24$ local) were solved with status \emph{Solved}, and every EV reaches exactly $\gamma E^{\text{cap}} = 14.4$~kWh in all three schemes. \Cref{tab:reproduced_cost} compares the total costs with Section V-B of the paper: the globally optimal and equal allocation schemes match exactly, and the locally optimal scheme differs by 0.03\%, which is explained by the random grouping (\cref{sec:discrepancies}).
+All 49 problems (1 global and $2 \times 24$ local) were solved with status \emph{Solved}, and every EV reaches exactly $\gamma E^{\text{cap}} = 14.4$~kWh in all three schemes. \Cref{tab:reproduced_cost} compares the total costs with Section V-B of the paper \cite{6244822}: the globally optimal and equal allocation schemes match exactly, and the locally optimal scheme differs by 0.03\%, which is explained by the random grouping (\cref{sec:discrepancies}).
 
 \begin{table}[htbp]
     \centering
@@ -16,11 +16,11 @@ All 49 problems (1 global and $2 \times 24$ local) were solved with status \emph
     \label{tab:reproduced_cost}
 \end{table}
 
-\Cref{fig:load_profiles} reproduces Fig.~5 of the paper. The optimal schemes charge when the demand is low and discharge to the grid when it is high, so that the globally optimal total load is completely flat in intervals 1--7 and 12--23 (valley filling): with a cost quadratic in $z_{i}$, the cheapest way to add a fixed amount of energy is to make the total load as even as possible. The locally optimal scheme follows the same pattern less precisely, since each group only knows the forecast and ignores the other group.
+\Cref{fig:load_profiles} reproduces Fig.~5 of the paper \cite{6244822}. The optimal schemes charge when the demand is low and discharge to the grid when it is high, so that the globally optimal total load is completely flat in intervals 1--7 and 12--23 (valley filling): with a cost quadratic in $z_{i}$, the cheapest way to add a fixed amount of energy is to make the total load as even as possible. The locally optimal scheme follows the same pattern less precisely, since each group only knows the forecast and ignores the other group.
 
 \begin{figure}[htbp]
     \centering
-    \includegraphics[width=0.85\textwidth]{figures/load_profiles.pdf}
+    \includegraphics[width=0.6\textwidth]{figures/load_profiles.pdf}
     \caption{(a) Charging load of the EVs and (b) total load in each interval (paper Fig.~5). Negative charging load means that the EVs feed power back to the grid.}
     \label{fig:load_profiles}
 \end{figure}
