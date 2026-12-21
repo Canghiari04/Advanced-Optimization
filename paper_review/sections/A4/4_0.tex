@@ -6,6 +6,6 @@
 \end{aligned}
 \label{eq:combined_problem1}
 \end{equation}
-with $\phi_m^j$ given by either \eqref{eq:soft_floor} or \eqref{eq:strict_floor}. Constraint \eqref{eq:local_new_c} replaces the original energy constraint \eqref{eq:local_c}. The objective is convex because $k_1>0$, and all constraints are linear, so the combined problem is a convex QP with the same dimensions as the original one. The only differences in the implementation are the linear objective coefficient and the lower energy bound.
+with $\phi_m^j$ given by either \eqref{eq:strict_floor} or \eqref{eq:soft_floor}. Constraint \eqref{eq:local_new_c} replaces the original energy constraint \eqref{eq:local_c}. The objective is convex because $k_1>0$, and all constraints are linear, so the combined problem is a convex quadratic problem with the same dimensions as the original one. The only differences in the implementation are the linear objective coefficient and the lower energy bound.
 
 \paragraph{Reproducibility.} The extensions are implemented in separate files, so the original script \texttt{G\_Main\_cvx.m} and the reproduction in \Cref{chap:reproduction} remain unchanged. The random grouping of the local scheme uses the same seed as in the reproduction (\texttt{rng(1)}). The per-vehicle minimum levels are drawn once with \texttt{rng(2)} from $\sigma_m\sim\mathcal{U}[\sigma_{\min},\sigma_{\max}]$, and the same draw is reused in every scenario, so the results are directly comparable.

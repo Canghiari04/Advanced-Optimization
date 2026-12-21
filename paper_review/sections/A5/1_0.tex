@@ -1,6 +1,6 @@
 All scenarios use the same 200~EVs, the same 24-hour Toronto base load and the same forecast as the reproduction in \Cref{chap:reproduction}. The battery capacity is 16~kWh, each EV must reach at least $\gamma=0.9$ of its capacity ($14.4$~kWh) at departure, the charger limit is $P^{\max}=5$~kW and all EVs are V2G capable (the original parameter \texttt{P\_Chg}=0). The only changes between scenarios are the price adder $\delta_t$ and the minimum level $E_m^{\min}$.
 
-This chapter reports the results of the \emph{locally optimal} scheme only. The sliding-window controller splits the EVs into two groups of 100, solves the window problem of each group and applies only the first interval of the solution. Each group uses its own forecast and ignores the other group.
+This chapter reports the results of the \emph{locally optimal} scheme. The sliding-window controller splits the EVs into two groups of 100, solves the window problem of each group and applies only the first interval of the solution. Each group uses its own forecast and ignores the other group.
 
 \paragraph{Minimum-level scenarios.} The minimum is drawn once per EV from a uniform distribution on $[\sigma_{\min},\sigma_{\max}]$ and multiplied by the nominal capacity:
 \begin{equation}
