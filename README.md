@@ -1,6 +1,4 @@
-# Advanced Optimization (T610036101) — EV charging project
-
-Project for Advanced Optimization (T610036101), Faculty of Engineering, University of Southern Denmark.
+Project for Advanced Optimization (T610036101) of the Faculty of Engineering.
 
 Reproduction, sensitivity analysis and extension of
 
