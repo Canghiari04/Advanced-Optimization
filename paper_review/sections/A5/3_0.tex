@@ -1,6 +1,6 @@
 \begin{figure}[H]
     \centering
-    \includegraphics[width=0.75\textwidth]{figures/local_min_cost_peak.pdf}
+    \includegraphics[width=0.8\textwidth]{figures/local_min_cost_peak.pdf}
     \caption{Minimum battery level with the original price for the local scheme: (a) total cost and (b) peak load. The dashed line in (b) is the base-load peak.}
     \label{fig:min_cost_peak}
 \end{figure}
@@ -13,18 +13,17 @@ The local cost is U-shaped in the minimum level (\Cref{fig:min_cost_peak}a). At 
 
 \begin{figure}[H]
     \centering
-    \begin{minipage}[t]{0.48\textwidth}
-        \centering
-        \includegraphics[width=\linewidth]{figures/local_min_discharged.pdf}
-        \caption{Energy discharged by V2G as a function of the mean minimum level (original price).}
-        \label{fig:min_discharged}
-    \end{minipage}\hfill
-    \begin{minipage}[t]{0.48\textwidth}
-        \centering
-        \includegraphics[width=\linewidth]{figures/local_min_profiles.pdf}
-        \caption{Total load for no minimum, a medium minimum and a very high minimum (original price).}
-        \label{fig:min_profiles}
-    \end{minipage}
+    \centering
+    \includegraphics[width=0.8\linewidth]{figures/local_min_discharged.pdf}
+    \caption{Energy discharged by V2G as a function of the mean minimum level (original price).}
+    \label{fig:min_discharged}
+\end{figure}
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.8\linewidth]{figures/local_min_profiles.pdf}
+    \caption{Total load for no minimum, a medium minimum and a very high minimum (original price).}
+    \label{fig:min_profiles}
 \end{figure}
 
 A higher minimum reduces V2G. At M4 the discharged energy falls from 867.4 to 378.8~kWh (\Cref{fig:min_discharged}), because the EVs cannot discharge below their minimum, so less energy is available to send back to the grid. \Cref{fig:min_profiles} shows the resulting load profiles. No floor violations occur in any scenario, so the solver respects the new constraint and the problem never becomes infeasible.
@@ -40,7 +39,7 @@ A higher minimum reduces V2G. At M4 the discharged energy falls from 867.4 to 37
 
 \begin{figure}[H]
     \centering
-    \includegraphics[width=0.55\textwidth]{figures/local_min_arrivals.pdf}
+    \includegraphics[width=0.8\textwidth]{figures/local_min_arrivals.pdf}
     \caption{Arrival energy $E_m^{\text{ini}}$ versus minimum $E_m^{\min}$ at M4. Points above the diagonal arrive below their minimum and must charge up to it before they can discharge.}
     \label{fig:min_arrivals}
 \end{figure}
