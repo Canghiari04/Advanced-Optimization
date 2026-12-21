@@ -15,7 +15,8 @@
 
 \usepackage{natbib}
 \bibliographystyle{ieeetr}
-\setcitestyle{super,open={[},close={]}}
+\setcitestyle{super,open={[},close={]},citesep={,}}
+\renewcommand{\bibsection}{\chapter*{\bibname}\addcontentsline{toc}{chapter}{\bibname}}
 
 \usepackage[hidelinks]{hyperref}
 
@@ -79,8 +80,20 @@
 \thispagestyle{empty}
 
 \clearpage
-\pagenumbering{arabic}
+\pagenumbering{roman}
 \pagestyle{plain}
+\tableofcontents
+% let the contents page run a few lines longer so it fits on one page,
+% and hide its page number, which would otherwise sit next to the last entry
+\addtocontents{toc}{\protect\enlargethispage{3\baselineskip}}
+\addtocontents{toc}{\protect\thispagestyle{empty}}
+
+\clearpage
+\pagenumbering{arabic}
+
+\chapter{Introduction}
+\label{chap:introduction}
+\input{sections/introduction.tex}
 
 \chapter{Critical summary}
 \label{chap:summary}
