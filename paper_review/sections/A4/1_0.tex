@@ -7,10 +7,10 @@ Before extending the model, we considered several ways to make it represent the 
     \item a transformer or feeder capacity limits on the total load;
     \item battery degradation costs for V2G discharging;
     \item local solar energy (PV) generation that the vehicles can absorb;
-    \item blocked hours in which V2G discharging is not allowed;
+    \item blocked hours in which V2G discharging is not allowed.
 \end{itemize}
 
-We chose the first two because each fixes a clear weakness of the original model found in our analysis, and both can be added as linear changes, so the problem stays a convex optimization problem and can still be solved with CVX/SDPT3.
+We chose the first two because each fixes a clear weakness of the original model found in our analysis, and both can be added as linear changes, so the problem stays a convex optimization problem and can still be solved with CVX.
 
 The sensitivity study showed that a uniform change of the electricity price cannot change the schedule. The first extension therefore makes the price genuinely time-dependent: the marginal price is allowed to follow a daily profile that is not tied to the base load. This represents a time-of-use (TOU) tariff, in which the same amount of energy can be cheap at night and expensive in the evening.
 
